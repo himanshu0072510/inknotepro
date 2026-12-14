@@ -1,0 +1,549 @@
+/* ==========================================================================
+   Design Tokens — Semantic Layer
+   The single source of truth for colour, elevation, motion, typography,
+   spacing and rounding. Everything in the app references these tokens.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   1. Colour Primitives (raw values — never used directly in components)
+   --------------------------------------------------------------------------- */
+:root {
+  /* Brand — book cloth green */
+  --color-brand-50:  #f0f7f3;
+  --color-brand-100: #dcefdf;
+  --color-brand-200: #b9dfbf;
+  --color-brand-300: #88c796;
+  --color-brand-400: #4da96a;
+  --color-brand-500: #1e4d3f;  /* primary brand */
+  --color-brand-600: #183d33;
+  --color-brand-700: #132e26;
+  --color-brand-800: #0d1f1a;
+  --color-brand-900: #07100d;
+
+  /* Surface neutrals — warm paper greys */
+  --color-neutral-0:   #fbfaf5;  /* paper white */
+  --color-neutral-50:  #f2f1e9;
+  --color-neutral-100: #e7e7e0;  /* desk */
+  --color-neutral-200: #d9d9cf;  /* printed rule */
+  --color-neutral-300: #c2c4b7;  /* strong rule */
+  --color-neutral-400: #a8aba2;  /* dim text */
+  --color-neutral-500: #8b9089;
+  --color-neutral-600: #787c76;  /* muted text */
+  --color-neutral-700: #5f6a66;  /* dim text */
+  --color-neutral-800: #3a413d;
+  --color-neutral-900: #1b2422;  /* blue-black ink */
+  --color-neutral-950: #0d1311;
+
+  /* Semantic colours */
+  --color-success-500: #2f6b4f;
+  --color-success-600: #26563f;
+  --color-success-soft: #e3ece7;
+
+  --color-warning-500: #9a5b12;
+  --color-warning-600: #7d490e;
+  --color-warning-soft: #f7efdd;
+
+  --color-error-500: #a63a2b;
+  --color-error-600: #842f23;
+  --color-error-soft: #f6e7e3;
+
+  --color-ochre-500: #c08a1e;    /* star, highlighter */
+  --color-ochre-600: #9a6f18;
+  --color-ochre-soft: #f7efdd;
+
+  /* Focus ring */
+  --color-focus: #2f6b4f;
+}
+
+/* ---------------------------------------------------------------------------
+   2. Dark Mode Primitives
+   Carefully crafted — not an inversion of light mode.
+   --------------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    /* Brand — brighter green for dark contrast */
+    --color-brand-50:  #0a180f;
+    --color-brand-100: #0f2a1a;
+    --color-brand-200: #153d26;
+    --color-brand-300: #1d5d36;
+    --color-brand-400: #2d8a4d;
+    --color-brand-500: #4ade80;  /* primary brand (brighter) */
+    --color-brand-600: #6ee797;
+    --color-brand-700: #86efac;
+    --color-brand-800: #a3f5c4;
+    --color-brand-900: #c7fadc;
+
+    /* Surface neutrals — dark paper stack */
+    --color-neutral-0:   #0d1311;  /* deepest */
+    --color-neutral-50:  #131d18;
+    --color-neutral-100: #1a1d1b;  /* desk */
+    --color-neutral-200: #242826;  /* panel */
+    --color-neutral-300: #2d3230;  /* raised panel */
+    --color-neutral-400: #373d3a;  /* border / line */
+    --color-neutral-500: #4a514d;
+    --color-neutral-600: #626a65;
+    --color-neutral-700: #787c76;  /* muted text */
+    --color-neutral-800: #a8aba2;  /* dim text */
+    --color-neutral-900: #e7e7e0;  /* primary text */
+    --color-neutral-950: #fbfaf5;  /* high contrast text */
+
+    /* Semantic colours — adjusted for dark backgrounds */
+    --color-success-500: #4ade80;
+    --color-success-600: #22c55e;
+    --color-success-soft: #0f2a1a;
+
+    --color-warning-500: #fbbf24;
+    --color-warning-600: #f59e0b;
+    --color-warning-soft: #2d240c;
+
+    --color-error-500: #f87171;
+    --color-error-600: #ef4444;
+    --color-error-soft: #2d1010;
+
+    --color-ochre-500: #fbbf24;
+    --color-ochre-600: #f59e0b;
+    --color-ochre-soft: #2d240c;
+
+    --color-focus: #4ade80;
+  }
+}
+
+/* Explicit theme overrides (user choice beats system) */
+[data-theme="dark"] {
+  --color-brand-50:  #0a180f;
+  --color-brand-100: #0f2a1a;
+  --color-brand-200: #153d26;
+  --color-brand-300: #1d5d36;
+  --color-brand-400: #2d8a4d;
+  --color-brand-500: #4ade80;
+  --color-brand-600: #6ee797;
+  --color-brand-700: #86efac;
+  --color-brand-800: #a3f5c4;
+  --color-brand-900: #c7fadc;
+
+  --color-neutral-0:   #0d1311;
+  --color-neutral-50:  #131d18;
+  --color-neutral-100: #1a1d1b;
+  --color-neutral-200: #242826;
+  --color-neutral-300: #2d3230;
+  --color-neutral-400: #373d3a;
+  --color-neutral-500: #4a514d;
+  --color-neutral-600: #626a65;
+  --color-neutral-700: #787c76;
+  --color-neutral-800: #a8aba2;
+  --color-neutral-900: #e7e7e0;
+  --color-neutral-950: #fbfaf5;
+
+  --color-success-500: #4ade80;
+  --color-success-600: #22c55e;
+  --color-success-soft: #0f2a1a;
+
+  --color-warning-500: #fbbf24;
+  --color-warning-600: #f59e0b;
+  --color-warning-soft: #2d240c;
+
+  --color-error-500: #f87171;
+  --color-error-600: #ef4444;
+  --color-error-soft: #2d1010;
+
+  --color-ochre-500: #fbbf24;
+  --color-ochre-600: #f59e0b;
+  --color-ochre-soft: #2d240c;
+
+  --color-focus: #4ade80;
+}
+
+[data-theme="light"] {
+  --color-brand-50:  #f0f7f3;
+  --color-brand-100: #dcefdf;
+  --color-brand-200: #b9dfbf;
+  --color-brand-300: #88c796;
+  --color-brand-400: #4da96a;
+  --color-brand-500: #1e4d3f;
+  --color-brand-600: #183d33;
+  --color-brand-700: #132e26;
+  --color-brand-800: #0d1f1a;
+  --color-brand-900: #07100d;
+
+  --color-neutral-0:   #fbfaf5;
+  --color-neutral-50:  #f2f1e9;
+  --color-neutral-100: #e7e7e0;
+  --color-neutral-200: #d9d9cf;
+  --color-neutral-300: #c2c4b7;
+  --color-neutral-400: #a8aba2;
+  --color-neutral-500: #8b9089;
+  --color-neutral-600: #787c76;
+  --color-neutral-700: #5f6a66;
+  --color-neutral-800: #3a413d;
+  --color-neutral-900: #1b2422;
+  --color-neutral-950: #0d1311;
+
+  --color-success-500: #2f6b4f;
+  --color-success-600: #26563f;
+  --color-success-soft: #e3ece7;
+
+  --color-warning-500: #9a5b12;
+  --color-warning-600: #7d490e;
+  --color-warning-soft: #f7efdd;
+
+  --color-error-500: #a63a2b;
+  --color-error-600: #842f23;
+  --color-error-soft: #f6e7e3;
+
+  --color-ochre-500: #c08a1e;
+  --color-ochre-600: #9a6f18;
+  --color-ochre-soft: #f7efdd;
+
+  --color-focus: #2f6b4f;
+}
+
+/* ---------------------------------------------------------------------------
+   3. Semantic Colour Aliases (what components actually use)
+   --------------------------------------------------------------------------- */
+:root {
+  /* Surfaces — elevation stack */
+  --surface-0: var(--color-neutral-0);     /* page / canvas */
+  --surface-1: var(--color-neutral-50);    /* sunken (search, hover) */
+  --surface-2: var(--color-neutral-100);   /* desk / base chrome */
+  --surface-3: var(--color-neutral-200);   /* panel / card */
+  --surface-4: var(--color-neutral-300);   /* raised panel / popover */
+
+  /* Borders & Lines */
+  --line: var(--color-neutral-300);         /* printed rule */
+  --line-strong: var(--color-neutral-400);  /* visible rule */
+  --line-subtle: var(--color-neutral-200);  /* hairline */
+
+  /* Text */
+  --text: var(--color-neutral-900);         /* primary */
+  --text-dim: var(--color-neutral-700);     /* secondary */
+  --text-muted: var(--color-neutral-600);   /* tertiary */
+  --text-inverse: var(--color-neutral-0);   /* on dark surfaces */
+  --text-on-brand: var(--color-brand-900);  /* on brand (light mode) */
+  --text-on-brand-dark: var(--color-brand-50); /* on brand (dark mode) */
+
+  /* Brand */
+  --accent: var(--color-brand-500);
+  --accent-strong: var(--color-brand-600);
+  --accent-soft: var(--color-brand-100);
+  --accent-ink: var(--color-brand-900);
+
+  /* Semantic */
+  --success: var(--color-success-500);
+  --success-strong: var(--color-success-600);
+  --success-soft: var(--color-success-soft);
+
+  --warning: var(--color-warning-500);
+  --warning-strong: var(--color-warning-600);
+  --warning-soft: var(--color-warning-soft);
+
+  --error: var(--color-error-500);
+  --error-strong: var(--color-error-600);
+  --error-soft: var(--color-error-soft);
+
+  --ochre: var(--color-ochre-500);
+  --ochre-strong: var(--color-ochre-600);
+  --ochre-soft: var(--color-ochre-soft);
+
+  /* Focus */
+  --ring-color: var(--color-focus);
+}
+
+/* ---------------------------------------------------------------------------
+   4. Elevation / Shadow System
+   --------------------------------------------------------------------------- */
+:root {
+  /* Shadow tokens — each level adds depth */
+  --shadow-0: none;
+  --shadow-1: 0 1px 1px rgba(27, 36, 34, 0.05), 0 1px 2px rgba(27, 36, 34, 0.04);
+  --shadow-2: 0 1px 2px rgba(27, 36, 34, 0.07), 0 4px 8px -4px rgba(27, 36, 34, 0.15);
+  --shadow-3: 0 1px 2px rgba(27, 36, 34, 0.07), 0 12px 24px -12px rgba(27, 36, 34, 0.25);
+  --shadow-4: 0 2px 4px rgba(27, 36, 34, 0.08), 0 24px 48px -20px rgba(27, 36, 34, 0.35);
+  --shadow-5: 0 4px 8px rgba(27, 36, 34, 0.1), 0 32px 64px -24px rgba(27, 36, 34, 0.4);
+
+  /* Legacy aliases (for gradual migration) */
+  --shadow-sm: var(--shadow-1);
+  --shadow: var(--shadow-3);
+  --shadow-lg: var(--shadow-4);
+
+  /* Dark mode shadows — use black with lower opacity for depth */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --shadow-1: 0 1px 1px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+      --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 8px -4px rgba(0, 0, 0, 0.4);
+      --shadow-3: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 24px -12px rgba(0, 0, 0, 0.5);
+      --shadow-4: 0 2px 4px rgba(0, 0, 0, 0.45), 0 24px 48px -20px rgba(0, 0, 0, 0.55);
+      --shadow-5: 0 4px 8px rgba(0, 0, 0, 0.5), 0 32px 64px -24px rgba(0, 0, 0, 0.6);
+    }
+  }
+
+  [data-theme="dark"] {
+    --shadow-1: 0 1px 1px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+    --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 8px -4px rgba(0, 0, 0, 0.4);
+    --shadow-3: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 24px -12px rgba(0, 0, 0, 0.5);
+    --shadow-4: 0 2px 4px rgba(0, 0, 0, 0.45), 0 24px 48px -20px rgba(0, 0, 0, 0.55);
+    --shadow-5: 0 4px 8px rgba(0, 0, 0, 0.5), 0 32px 64px -24px rgba(0, 0, 0, 0.6);
+  }
+
+  [data-theme="light"] {
+    --shadow-1: 0 1px 1px rgba(27, 36, 34, 0.05), 0 1px 2px rgba(27, 36, 34, 0.04);
+    --shadow-2: 0 1px 2px rgba(27, 36, 34, 0.07), 0 4px 8px -4px rgba(27, 36, 34, 0.15);
+    --shadow-3: 0 1px 2px rgba(27, 36, 34, 0.07), 0 12px 24px -12px rgba(27, 36, 34, 0.25);
+    --shadow-4: 0 2px 4px rgba(27, 36, 34, 0.08), 0 24px 48px -20px rgba(27, 36, 34, 0.35);
+    --shadow-5: 0 4px 8px rgba(27, 36, 34, 0.1), 0 32px 64px -24px rgba(27, 36, 34, 0.4);
+  }
+
+  /* Focus ring shadow */
+  --shadow-focus: 0 0 0 3px var(--accent-soft);
+}
+
+/* ---------------------------------------------------------------------------
+   5. Border Radius Scale
+   --------------------------------------------------------------------------- */
+:root {
+  --radius-none: 0;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-full: 999px;
+
+  /* Legacy aliases */
+  --radius: var(--radius-lg);
+}
+
+/* ---------------------------------------------------------------------------
+   6. Spacing Scale
+   Base unit: 4px
+   --------------------------------------------------------------------------- */
+:root {
+  --space-0: 0;
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 6px;
+  --space-4: 8px;
+  --space-5: 10px;
+  --space-6: 12px;
+  --space-7: 14px;
+  --space-8: 16px;
+  --space-9: 18px;
+  --space-10: 20px;
+  --space-12: 24px;
+  --space-14: 28px;
+  --space-16: 32px;
+  --space-20: 40px;
+  --space-24: 48px;
+  --space-28: 56px;
+  --space-32: 64px;
+
+  /* Legacy unit (for gradual migration) */
+  --space-unit: 4px;
+}
+
+/* ---------------------------------------------------------------------------
+   7. Motion / Animation Tokens
+   --------------------------------------------------------------------------- */
+:root {
+  /* Durations */
+  --motion-instant: 0ms;
+  --motion-fast: 120ms;
+  --motion-normal: 200ms;
+  --motion-slow: 300ms;
+  --motion-slower: 400ms;
+  --motion-slowest: 500ms;
+
+  /* Easings — spring-inspired */
+  --ease-linear: linear;
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Spring curves — for premium feel */
+  --spring-gentle: cubic-bezier(0.34, 1.56, 0.64, 1);     /* overshoot, bouncy */
+  --spring-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);        /* quick settle */
+  --spring-bounce: cubic-bezier(0.34, 1.61, 0.7, 1.03);   /* playful bounce */
+  --spring-damped: cubic-bezier(0.4, 0.0, 0.2, 1);        /* Material-style */
+
+  /* Legacy alias */
+  --ease: var(--spring-snappy);
+}
+
+/* ---------------------------------------------------------------------------
+   8. Typography Scale
+   Uses variable font axes where available (Newsreader VF, Archivo VF)
+   --------------------------------------------------------------------------- */
+:root {
+  /* Font families */
+  --font-ui: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Newsreader', 'Iowan Old Style', Palatino, 'Palatino Linotype', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Menlo, Monaco, monospace;
+
+  /* Font weights (variable font axes) */
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Font widths (Archivo VF) */
+  --width-condensed: 85;
+  --width-normal: 100;
+  --width-expanded: 115;
+
+  /* Optical sizes (Newsreader VF) */
+  --opsz-sm: 8;
+  --opsz-md: 16;
+  --opsz-lg: 24;
+  --opsz-xl: 48;
+
+  /* Display scale */
+  --text-display-lg: clamp(40px, 5vw, 56px);   /* 48px base */
+  --text-display-md: clamp(32px, 4vw, 44px);   /* 36px base */
+  --text-display-sm: clamp(24px, 3vw, 32px);   /* 28px base */
+
+  /* Heading scale */
+  --text-h1: clamp(28px, 3.5vw, 36px);
+  --text-h2: clamp(22px, 2.5vw, 28px);
+  --text-h3: clamp(18px, 2vw, 22px);
+  --text-h4: clamp(16px, 1.5vw, 18px);
+
+  /* Body scale */
+  --text-lg: 18px;
+  --text-base: 15px;
+  --text-sm: 13px;
+  --text-xs: 11.5px;
+  --text-2xs: 10.5px;
+
+  /* Line heights */
+  --leading-none: 1;
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose: 2;
+
+  /* Letter spacing */
+  --tracking-tighter: -0.02em;
+  --tracking-tight: -0.01em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.01em;
+  --tracking-wider: 0.02em;
+  --tracking-widest: 0.04em;
+}
+
+/* ---------------------------------------------------------------------------
+   9. Z-Index Scale
+   --------------------------------------------------------------------------- */
+:root {
+  --z-0: 0;
+  --z-10: 10;
+  --z-20: 20;
+  --z-30: 30;
+  --z-40: 40;
+  --z-50: 50;
+  --z-60: 60;
+  --z-70: 70;
+  --z-80: 80;
+  --z-90: 90;
+  --z-100: 100;  /* modals */
+  --z-200: 200;  /* toasts */
+  --z-300: 300;  /* crash screen */
+}
+
+/* ---------------------------------------------------------------------------
+   10. Breakpoints (for reference in components)
+   --------------------------------------------------------------------------- */
+:root {
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+  --bp-2xl: 1536px;
+}
+
+/* ---------------------------------------------------------------------------
+   11. Glassmorphism / Backdrop
+   --------------------------------------------------------------------------- */
+:root {
+  --glass-blur: blur(12px);
+  --glass-saturate: saturate(1.5);
+  --glass-bg-light: rgba(251, 250, 245, 0.72);
+  --glass-bg-dark: rgba(13, 19, 17, 0.72);
+  --glass-border-light: rgba(27, 36, 34, 0.08);
+  --glass-border-dark: rgba(255, 255, 255, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --glass-bg: var(--glass-bg-dark);
+    --glass-border: var(--glass-border-dark);
+  }
+}
+
+[data-theme="dark"] {
+  --glass-bg: var(--glass-bg-dark);
+  --glass-border: var(--glass-border-dark);
+}
+
+[data-theme="light"] {
+  --glass-bg: var(--glass-bg-light);
+  --glass-border: var(--glass-border-light);
+}
+
+/* ---------------------------------------------------------------------------
+   12. Component-Specific Tokens
+   --------------------------------------------------------------------------- */
+:root {
+  /* Toolbar */
+  --toolbar-height: 54px;
+  --toolbar-height-dense: 48px;
+  --toolbar-bottom-height: 72px;
+
+  /* Popover */
+  --popover-width: 244px;
+  --popover-width-wide: 300px;
+  --popover-max-width: min(360px, 92vw);
+  --popover-max-height: min(74vh, 560px);
+
+  /* Pen palette */
+  --pen-palette-width: 288px;
+  --pen-palette-item-height: 48px;
+
+  /* Thumbnails */
+  --thumbs-width: 176px;
+  --thumbs-width-collapsed: 56px;
+  --thumb-height: 132px;
+
+  /* Page */
+  --page-spread-gap: 28px;
+  --page-shadow-color: rgba(27, 36, 34, 0.22);
+
+  /* Transition */
+  --transition-fast: var(--motion-fast) var(--spring-snappy);
+  --transition-normal: var(--motion-normal) var(--spring-snappy);
+  --transition-slow: var(--motion-slow) var(--spring-gentle);
+
+  /* Focus ring */
+  --focus-ring: 0 0 0 2px var(--ring-color);
+  --focus-ring-inset: inset 0 0 0 2px var(--ring-color);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-instant: 0ms;
+    --motion-fast: 0.01ms;
+    --motion-normal: 0.01ms;
+    --motion-slow: 0.01ms;
+    --motion-slower: 0.01ms;
+    --motion-slowest: 0.01ms;
+    --spring-gentle: linear;
+    --spring-snappy: linear;
+    --spring-bounce: linear;
+    --spring-damped: linear;
+    --transition-fast: 0.01ms;
+    --transition-normal: 0.01ms;
+    --transition-slow: 0.01ms;
+  }
+}

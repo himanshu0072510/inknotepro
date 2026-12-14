@@ -21,6 +21,7 @@ import { NIB_PROFILE_LIST } from '../ink/nib'
 import { LASER_COLORS } from '../ink/laser'
 import { FONT_STACKS, TEXT_FONTS } from '../ink/text'
 import { PressureCurve, pressureCurveLabel } from '../ink/pressure'
+import ThemePicker from './ThemePicker'
 
 export const PEN_COLORS = [
   '#1a1a1e',
@@ -661,6 +662,9 @@ export default function Toolbar(p: ToolbarProps) {
                 </div>
               )}
             </div>
+          </div>
+          <div className="tb-cluster">
+            <ThemePicker reading={p.reading} onReading={p.onReading} />
           </div>
           <div className="tb-cluster">
             <button

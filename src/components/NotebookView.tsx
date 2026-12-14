@@ -143,7 +143,7 @@ function bottomChromeInset(rect: DOMRect): number {
   return Math.min(inset, rect.height)
 }
 
-const DEFAULT_READING: ReadingSettings = { night: false, auto: false, spread: false, hand: 'right' }
+const DEFAULT_READING: ReadingSettings = { night: false, auto: false, spread: false, hand: 'right', theme: 'system', accent: 'book-cloth', paperTexture: 'none', density: 'cozy' }
 
 /**
  * How the page is placed in the stage. `fill` covers it — the page is as wide as the screen
@@ -161,6 +161,7 @@ function loadReading(): ReadingSettings {
   try {
     const raw = JSON.parse(localStorage.getItem(READING_KEY) || '{}') as Partial<ReadingSettings>
     const auto = !!raw.auto
+    const theme = raw.theme === 'light' || raw.theme === 'dark' || raw.theme === 'system' ? raw.theme : 'system'
     return {
       // a remembered "follow the system" starts where the system is now, not where it was when
       // the preference was saved
@@ -168,9 +169,13 @@ function loadReading(): ReadingSettings {
       auto,
       spread: !!raw.spread,
       hand: raw.hand === 'left' ? 'left' : 'right',
+      theme,
+      accent: raw.accent ?? 'book-cloth',
+      paperTexture: raw.paperTexture ?? 'none',
+      density: raw.density ?? 'cozy',
     }
   } catch {
-    return DEFAULT_READING
+    return { ...DEFAULT_READING, accent: 'book-cloth', paperTexture: 'none', density: 'cozy' }
   }
 }
 
@@ -427,6 +432,47 @@ export default function NotebookView({
   const readingRef = useRef(reading)
   readingRef.current = reading
 
+  // Apply theme to document (chrome) — separate from night mode (page content)
+  useEffect(() => {
+    const root = document.documentElement
+    const theme = reading.theme
+    if (theme === 'system') {
+      root.removeAttribute('data-theme')
+    } else {
+      root.setAttribute('data-theme', theme)
+    }
+    // Apply accent theme
+    if (reading.accent) {
+      root.setAttribute('data-accent', reading.accent)
+    } else {
+      root.removeAttribute('data-accent')
+    }
+    // Apply paper texture
+    if (reading.paperTexture && reading.paperTexture !== 'none') {
+      root.setAttribute('data-paper', reading.paperTexture)
+    } else {
+      root.removeAttribute('data-paper')
+    }
+    // Apply density
+    if (reading.density) {
+      root.setAttribute('data-density', reading.density)
+    } else {
+      root.removeAttribute('data-density')
+    }
+  }, [reading.theme, reading.accent, reading.paperTexture, reading.density])
+
+  // Follow system theme when set to 'system'
+  useEffect(() => {
+    if (reading.theme !== 'system') return
+    const mq = window.matchMedia('(prefers-color-scheme: dark)')
+    const handler = () => {
+      // Theme is 'system', so we don't set data-theme (CSS handles it via media query)
+      // But we can trigger a re-render if needed for components that need to know
+    }
+    mq.addEventListener('change', handler)
+    return () => mq.removeEventListener('change', handler)
+  }, [reading.theme])
+
   const changeReading = useCallback(
     (patch: Partial<ReadingSettings>) => {
       setReading((r) => {
@@ -435,6 +481,7 @@ export default function NotebookView({
         // ends the system link; turning the link on takes this device's answer straight away.
         if ('night' in patch) next.auto = false
         if (patch.auto) next.night = systemDark()
+        // Theme change doesn't affect night/auto
         saveReading(next)
         return next
       })

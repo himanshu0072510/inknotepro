@@ -64,6 +64,14 @@ export interface ReadingSettings {
   spread: boolean
   /** Mirror the rail and the toolbar rows for a left-handed writer. */
   hand: 'right' | 'left'
+  /** App chrome theme: light, dark, or follow system. */
+  theme: 'light' | 'dark' | 'system'
+  /** Accent colour theme for the app chrome. */
+  accent?: string
+  /** Paper texture overlay for the writing surface. */
+  paperTexture?: string
+  /** UI density setting. */
+  density?: 'compact' | 'cozy' | 'spacious'
 }
 
 /**

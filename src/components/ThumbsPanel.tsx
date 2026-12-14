@@ -209,7 +209,7 @@ export default function ThumbsPanel({
           const d = pageDims(pg, { pageW, pageH })
           const fit = thumbFit(d.w, d.h)
           return (
-            <div key={pg.id} className={'thumb' + (i === current || i === alsoCurrent ? ' active' : '')}>
+            <div key={pg.id} className={'thumb' + (i === current || i === alsoCurrent ? ' active' : '')} style={{ animationDelay: `${i * 20}ms` }}>
               <button className="thumb-btn" onClick={() => onSelect(i)} title={`Page ${i + 1}`}>
                 <span className="thumb-frame">
                   <Thumb

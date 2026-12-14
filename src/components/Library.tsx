@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import type { NotebookMeta, Page } from '../types'
+import type { NotebookMeta, Page, ReadingSettings } from '../types'
 import { uid } from '../ink/util'
 import { PAGE_W } from '../ink/render'
 import { loadPdf } from '../pdf'
@@ -46,6 +46,7 @@ const SORT_LABELS: Record<SortKey, string> = {
 }
 
 const SORT_KEY = 'inknote.libSort'
+const READING_KEY = 'inknote.reading'
 
 function loadSort(): SortKey {
   try {
@@ -95,6 +96,62 @@ export default function Library({ onOpen }: { onOpen: (id: string) => void }) {
   const fileRef = useRef<HTMLInputElement>(null)
   const backupRef = useRef<HTMLInputElement>(null)
   const searchRef = useRef<HTMLInputElement>(null)
+
+  // Theme state and application
+  const [reading] = useState<ReadingSettings>(() => {
+    try {
+      const raw = JSON.parse(localStorage.getItem(READING_KEY) || '{}') as Partial<ReadingSettings>
+      return {
+        night: raw.night ?? false,
+        auto: raw.auto ?? false,
+        spread: raw.spread ?? false,
+        hand: raw.hand ?? 'right',
+        theme: raw.theme ?? 'system',
+        accent: raw.accent ?? 'book-cloth',
+        paperTexture: raw.paperTexture ?? 'none',
+        density: raw.density ?? 'cozy',
+      }
+    } catch {
+      return {
+        night: false,
+        auto: false,
+        spread: false,
+        hand: 'right',
+        theme: 'system',
+        accent: 'book-cloth',
+        paperTexture: 'none',
+        density: 'cozy',
+      }
+    }
+  })
+
+  useEffect(() => {
+    const root = document.documentElement
+    // App theme
+    if (reading.theme === 'system') {
+      root.removeAttribute('data-theme')
+    } else {
+      root.setAttribute('data-theme', reading.theme)
+    }
+    // Accent theme
+    if (reading.accent) {
+      root.setAttribute('data-accent', reading.accent)
+    } else {
+      root.removeAttribute('data-accent')
+    }
+    // Paper texture
+    if (reading.paperTexture && reading.paperTexture !== 'none') {
+      root.setAttribute('data-paper', reading.paperTexture)
+    } else {
+      root.removeAttribute('data-paper')
+    }
+    // Density
+    if (reading.density) {
+      root.setAttribute('data-density', reading.density)
+    } else {
+      root.removeAttribute('data-density')
+    }
+  }, [reading.theme, reading.accent, reading.paperTexture, reading.density])
 
   const loadStorageData = useCallback(async () => {
     try {
@@ -743,8 +800,8 @@ export default function Library({ onOpen }: { onOpen: (id: string) => void }) {
         </div>
       ) : (
         <div className="lib-grid">
-          {shown.map((nb) => (
-            <div key={nb.id} className={'nb-card' + (nb.starred ? ' starred' : '')}>
+          {shown.map((nb, index) => (
+            <div key={nb.id} className={'nb-card' + (nb.starred ? ' starred' : '')} style={{ animationDelay: `${index * 30}ms` }}>
               <div className="nb-cover-wrap">
                 <button className="nb-cover" style={{ background: COVERS[nb.cover] ?? COVERS.teal }} onClick={() => onOpen(nb.id)}>
                   <span className="nb-cover-title">{nb.title}</span>

@@ -1,0 +1,544 @@
+/* ==========================================================================
+   Motion System — Animation Keyframes & Transitions
+   All spring-based, respect prefers-reduced-motion
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   Entrance Animations
+   --------------------------------------------------------------------------- */
+
+/* Pop-in with spring — for popovers, menus, dialogs */
+@keyframes pop-in-spring {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Pop-in from bottom — for bottom sheets, tool palettes */
+@keyframes pop-in-bottom-spring {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Slide in from right — for drawers, side panels */
+@keyframes slide-in-right-spring {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Slide in from left */
+@keyframes slide-in-left-spring {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Slide in from top — for top bars, notifications */
+@keyframes slide-in-top-spring {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Fade in — for overlays, backdrops */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Scale in — for buttons, chips, small elements */
+@keyframes scale-in-spring {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Staggered entrance — applied via delay on children */
+@keyframes stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Card entrance — for library cards, thumbnails, list items */
+@keyframes card-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Exit Animations
+   --------------------------------------------------------------------------- */
+
+@keyframes pop-out-spring {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
+  }
+}
+
+@keyframes pop-out-bottom-spring {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+@keyframes slide-out-right-spring {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+@keyframes slide-out-left-spring {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+
+@keyframes fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes scale-out-spring {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Interaction Micro-Animations
+   --------------------------------------------------------------------------- */
+
+/* Button press — spring back */
+@keyframes press-spring {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+
+/* Ring expand — for selection, focus */
+@keyframes ring-expand {
+  from {
+    box-shadow: 0 0 0 0 var(--accent);
+    transform: scale(1);
+  }
+  to {
+    box-shadow: 0 0 0 6px transparent;
+    transform: scale(1.02);
+  }
+}
+
+/* Pulse — for save indicator, recording */
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.95); }
+}
+
+/* Pulse ring — for active recording, live collaboration */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 var(--accent); }
+  70% { box-shadow: 0 0 0 8px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* Shimmer — for loading states, skeleton screens */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Spin — for spinners */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Wiggle — for error shake */
+@keyframes wiggle {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+/* ---------------------------------------------------------------------------
+   Page Transitions
+   --------------------------------------------------------------------------- */
+
+/* Page turn — 3D flip (optional, respects reduced-motion) */
+@keyframes page-turn-next {
+  from {
+    transform: perspective(1000px) rotateY(15deg) translateX(20px);
+    opacity: 0.5;
+  }
+  to {
+    transform: perspective(1000px) rotateY(0) translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes page-turn-prev {
+  from {
+    transform: perspective(1000px) rotateY(-15deg) translateX(-20px);
+    opacity: 0.5;
+  }
+  to {
+    transform: perspective(1000px) rotateY(0) translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Page slide — directional with overshoot */
+@keyframes page-slide-next {
+  from {
+    transform: translateX(30px);
+    opacity: 0.5;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes page-slide-prev {
+  from {
+    transform: translateX(-30px);
+    opacity: 0.5;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Spread ↔ Single reflow */
+@keyframes spread-to-single {
+  from { transform: scale(0.98); opacity: 0.8; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes single-to-spread {
+  from { transform: scale(1.02); opacity: 0.8; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ---------------------------------------------------------------------------
+   Tool Switching Animations
+   --------------------------------------------------------------------------- */
+
+/* Tool indicator slide */
+@keyframes tool-indicator-slide {
+  from { transform: translateX(var(--from-x, 0)); }
+  to { transform: translateX(var(--to-x, 0)); }
+}
+
+/* Pen palette stagger */
+@keyframes pen-palette-stagger {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Color swatch select */
+@keyframes swatch-select {
+  0% { transform: scale(1); box-shadow: 0 0 0 2px var(--accent); }
+  30% { transform: scale(1.15); box-shadow: 0 0 0 6px var(--accent-soft); }
+  100% { transform: scale(1.08); box-shadow: 0 0 0 2px var(--accent); }
+}
+
+/* Width selector grow */
+@keyframes width-grow {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ---------------------------------------------------------------------------
+   Focus Mode Animations
+   --------------------------------------------------------------------------- */
+
+/* Toolbar slide out */
+@keyframes toolbar-slide-out {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-100%); opacity: 0; }
+}
+
+@keyframes toolbar-slide-in {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Page emphasis scale */
+@keyframes page-focus-enter {
+  from { transform: scale(1); }
+  to { transform: scale(1.005); }
+}
+
+@keyframes page-focus-exit {
+  from { transform: scale(1.005); }
+  to { transform: scale(1); }
+}
+
+/* Exit button slide in */
+@keyframes focus-exit-slide-in {
+  from { transform: translateX(20px) scale(0.95); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* ---------------------------------------------------------------------------
+   Thumbnail Drag Animations
+   --------------------------------------------------------------------------- */
+
+@keyframes thumb-drag-lift {
+  from { transform: scale(1); box-shadow: var(--shadow-2); }
+  to { transform: scale(1.04); box-shadow: var(--shadow-5); }
+}
+
+@keyframes thumb-reorder {
+  from { transform: translateY(var(--from-y, 0)); }
+  to { transform: translateY(var(--to-y, 0)); }
+}
+
+/* ---------------------------------------------------------------------------
+   Toast / Notification Animations
+   --------------------------------------------------------------------------- */
+
+@keyframes toast-in-spring {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+@keyframes toast-out-spring {
+  from {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-12px) scale(0.98);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Modal / Dialog Animations
+   --------------------------------------------------------------------------- */
+
+@keyframes modal-in-spring {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes modal-out-spring {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+}
+
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes backdrop-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* ---------------------------------------------------------------------------
+   Utility Animation Classes (apply via JS or CSS)
+   --------------------------------------------------------------------------- */
+
+/* Entrance */
+.animate-pop-in { animation: pop-in-spring var(--motion-normal) var(--spring-snappy); }
+.animate-pop-in-bottom { animation: pop-in-bottom-spring var(--motion-normal) var(--spring-snappy); }
+.animate-slide-in-right { animation: slide-in-right-spring var(--motion-normal) var(--spring-snappy); }
+.animate-slide-in-left { animation: slide-in-left-spring var(--motion-normal) var(--spring-snappy); }
+.animate-slide-in-top { animation: slide-in-top-spring var(--motion-normal) var(--spring-snappy); }
+.animate-fade-in { animation: fade-in var(--motion-fast) var(--ease-out); }
+.animate-scale-in { animation: scale-in-spring var(--motion-fast) var(--spring-snappy); }
+.animate-stagger-in { animation: stagger-in var(--motion-normal) var(--spring-gentle); }
+
+/* Exit */
+.animate-pop-out { animation: pop-out-spring var(--motion-fast) var(--ease-in); }
+.animate-pop-out-bottom { animation: pop-out-bottom-spring var(--motion-fast) var(--ease-in); }
+.animate-slide-out-right { animation: slide-out-right-spring var(--motion-fast) var(--ease-in); }
+.animate-slide-out-left { animation: slide-out-left-spring var(--motion-fast) var(--ease-in); }
+.animate-fade-out { animation: fade-out var(--motion-fast) var(--ease-in); }
+.animate-scale-out { animation: scale-out-spring var(--motion-fast) var(--ease-in); }
+
+/* Interactions */
+.animate-press { animation: press-spring var(--motion-fast) var(--spring-bounce); }
+.animate-ring-expand { animation: ring-expand var(--motion-normal) var(--ease-out); }
+.animate-pulse-soft { animation: pulse-soft 1.5s var(--ease-in-out) infinite; }
+.animate-pulse-ring { animation: pulse-ring 2s var(--ease-out) infinite; }
+.animate-shimmer { animation: shimmer 1.5s var(--ease-in-out) infinite; background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-1) 50%, var(--surface-2) 75%); background-size: 200% 100%; }
+.animate-spin { animation: spin 0.8s var(--ease-linear) infinite; }
+.animate-wiggle { animation: wiggle 0.5s var(--ease-in-out); }
+
+/* Page transitions */
+.animate-page-turn-next { animation: page-turn-next var(--motion-normal) var(--spring-snappy); }
+.animate-page-turn-prev { animation: page-turn-prev var(--motion-normal) var(--spring-snappy); }
+.animate-page-slide-next { animation: page-slide-next var(--motion-normal) var(--spring-snappy); }
+.animate-page-slide-prev { animation: page-slide-prev var(--motion-normal) var(--spring-snappy); }
+.animate-spread-to-single { animation: spread-to-single var(--motion-normal) var(--spring-snappy); }
+.animate-single-to-spread { animation: single-to-spread var(--motion-normal) var(--spring-snappy); }
+
+/* Focus mode */
+.animate-toolbar-out { animation: toolbar-slide-out var(--motion-normal) var(--spring-snappy); }
+.animate-toolbar-in { animation: toolbar-slide-in var(--motion-normal) var(--spring-snappy); }
+.animate-page-focus-enter { animation: page-focus-enter var(--motion-normal) var(--spring-gentle); }
+.animate-page-focus-exit { animation: page-focus-exit var(--motion-normal) var(--spring-gentle); }
+.animate-focus-exit-in { animation: focus-exit-slide-in var(--motion-normal) var(--spring-snappy); }
+
+/* Thumbnails */
+.animate-thumb-lift { animation: thumb-drag-lift var(--motion-fast) var(--spring-snappy); }
+.animate-thumb-reorder { animation: thumb-reorder var(--motion-normal) var(--spring-snappy); }
+
+/* Toast */
+.animate-toast-in { animation: toast-in-spring var(--motion-normal) var(--spring-snappy); }
+.animate-toast-out { animation: toast-out-spring var(--motion-fast) var(--ease-in); }
+
+/* Modal */
+.animate-modal-in { animation: modal-in-spring var(--motion-normal) var(--spring-snappy); }
+.animate-modal-out { animation: modal-out-spring var(--motion-fast) var(--ease-in); }
+.animate-backdrop-in { animation: backdrop-in var(--motion-fast) var(--ease-out); }
+.animate-backdrop-out { animation: backdrop-out var(--motion-fast) var(--ease-in); }
+
+/* ---------------------------------------------------------------------------
+   Stagger Delays (apply to children for staggered entrance)
+   --------------------------------------------------------------------------- */
+
+.stagger-1 { animation-delay: calc(var(--motion-fast) * 1); }
+.stagger-2 { animation-delay: calc(var(--motion-fast) * 2); }
+.stagger-3 { animation-delay: calc(var(--motion-fast) * 3); }
+.stagger-4 { animation-delay: calc(var(--motion-fast) * 4); }
+.stagger-5 { animation-delay: calc(var(--motion-fast) * 5); }
+.stagger-6 { animation-delay: calc(var(--motion-fast) * 6); }
+.stagger-7 { animation-delay: calc(var(--motion-fast) * 7); }
+.stagger-8 { animation-delay: calc(var(--motion-fast) * 8); }
+.stagger-9 { animation-delay: calc(var(--motion-fast) * 9); }
+.stagger-10 { animation-delay: calc(var(--motion-fast) * 10); }
+
+/* ---------------------------------------------------------------------------
+   Reduced Motion Overrides
+   --------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-"],
+  [class*="stagger-"] {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Disable transform animations that could cause discomfort */
+  @keyframes pop-in-spring { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pop-in-bottom-spring { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slide-in-right-spring { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slide-in-left-spring { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slide-in-top-spring { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes scale-in-spring { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes stagger-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes card-entrance { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes page-turn-next { from { opacity: 0.5; } to { opacity: 1; } }
+  @keyframes page-turn-prev { from { opacity: 0.5; } to { opacity: 1; } }
+  @keyframes modal-in-spring { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes modal-out-spring { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes toolbar-slide-out { from { opacity: 1; } to { opacity: 0; display: none; } }
+  @keyframes toolbar-slide-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes page-focus-enter { from { transform: none; } to { transform: none; } }
+  @keyframes page-focus-exit { from { transform: none; } to { transform: none; } }
+  @keyframes thumb-drag-lift { from { transform: none; } to { transform: none; } }
+  @keyframes swatch-select { from { transform: none; } to { transform: none; } }
+  @keyframes width-grow { from { transform: none; opacity: 1; } to { transform: none; opacity: 1; } }
+  @keyframes press-spring { from { transform: none; } to { transform: none; } }
+}
