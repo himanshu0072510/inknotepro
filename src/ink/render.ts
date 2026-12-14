@@ -1,7 +1,7 @@
 import type { PDFDocumentProxy, PDFPageProxy, PageViewport, RenderTask } from 'pdfjs-dist'
 import type { Point, Stroke, TemplateId } from '../types'
 import { DEFAULT_PAPER_COLOR, isDarkPaper } from '../paper'
-import { decimate, smoothPoints, taperEnds } from './smooth'
+import { decimate, smoothPoints, taperEnds, smoothPointsCatmullRom, liveStrokeGeometryCatmullRom } from './smooth'
 import { NIB_PROFILES, PEN_WIDTH_SCALE } from './nib'
 import { drawTextStroke } from './text'
 import { drawPictureStroke } from './image'
@@ -411,7 +411,12 @@ export function strokeGeometry(s: Stroke): Point[] {
     // the Shape tool exists to draw. Its corners are already the whole point of it.
     pts = decimate(s.points)
   } else {
-    pts = smoothPoints(decimate(s.points))
+    // Use Catmull-Rom for pen strokes, convolution for highlighter (softer)
+    if (s.tool === 'pen') {
+      pts = smoothPointsCatmullRom(decimate(s.points))
+    } else {
+      pts = smoothPoints(decimate(s.points))
+    }
     const nib = s.tool === 'pen' ? NIB_PROFILES[s.pen ?? 'ballpoint'] : null
     if (nib?.chisel) pts = chiselWidths(pts, nib.chisel.angle, nib.chisel.contrast)
     if (nib?.taper) pts = taperEnds(pts, nib.taper[0], nib.taper[1])
@@ -435,9 +440,12 @@ export function strokeGeometry(s: Stroke): Point[] {
 export function liveStrokeGeometry(s: Stroke): Point[] {
   // shapes are exact geometry: the drag's two corners
   if (s.shape) return decimate(s.points)
-  let pts = smoothPoints(decimate(s.points))
-  const nib = s.tool === 'pen' ? NIB_PROFILES[s.pen ?? 'ballpoint'] : null
-  if (nib?.chisel) pts = chiselWidths(pts, nib.chisel.angle, nib.chisel.contrast)
+  // Use Catmull-Rom for pen strokes
+  if (s.tool === 'pen') {
+    return liveStrokeGeometryCatmullRom(decimate(s.points))
+  }
+  // highlighter case (only other valid tool for strokes)
+  const pts = smoothPoints(decimate(s.points))
   return pts
 }
 

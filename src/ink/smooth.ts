@@ -1,4 +1,5 @@
 import type { Point } from '../types'
+import { catmullRomToCubicBezier, type Element, type Segment } from './penpath'
 
 /**
  * Ink is captured as raw pointer samples: they are noisy (sensor jitter) and their
@@ -11,6 +12,139 @@ import type { Point } from '../types'
 
 const POSITION_KERNEL = [1, 2, 1] as const
 const WIDTH_KERNEL = [1, 2, 3, 2, 1] as const
+
+/**
+ * Convert Point[] to Element[] for Catmull-Rom smoothing.
+ */
+function pointsToElements(pts: Point[]): Element[] {
+  return pts.map((p) => ({ x: p.x, y: p.y, pressure: p.w, timestamp: 0 }))
+}
+
+/**
+ * Smooth a stroke using Catmull-Rom splines (ported from rnote).
+ * Returns cubic bezier segments for smooth, natural curves.
+ * This replaces the convolution-based smoothing with true spline interpolation.
+ */
+export function smoothPointsCatmullRom(pts: Point[]): Point[] {
+  if (pts.length < 3) return pts.map((p) => ({ ...p }))
+
+  const elements = pointsToElements(pts)
+  const segments: Segment[] = []
+
+  // Emit first line segment
+  segments.push({ type: 'line', end: elements[1] })
+
+  // Sliding window of 4 points for Catmull-Rom
+  for (let i = 0; i + 3 < elements.length; i++) {
+    const p0 = elements[i]
+    const p1 = elements[i + 1]
+    const p2 = elements[i + 2]
+    const p3 = elements[i + 3]
+    const bezier = catmullRomToCubicBezier(p0, p1, p2, p3)
+    segments.push({
+      type: 'cubic',
+      ctrl1: { ...bezier.cp1, pressure: p1.pressure, timestamp: p1.timestamp },
+      ctrl2: { ...bezier.cp2, pressure: p2.pressure, timestamp: p2.timestamp },
+      end: { ...bezier.end, pressure: p2.pressure, timestamp: p2.timestamp },
+    })
+  }
+
+  // Handle final 2 points as line
+  if (elements.length >= 2) {
+    const lastIdx = elements.length - 1
+    if (lastIdx > 1) {
+      // Check if we already emitted a segment ending at the last point
+      const lastSegment = segments[segments.length - 1]
+      if (lastSegment.type === 'cubic') {
+        const lastEnd = lastSegment.end
+        const lastElement = elements[lastIdx]
+        if (Math.hypot(lastEnd.x - lastElement.x, lastEnd.y - lastElement.y) > 0.1) {
+          segments.push({ type: 'line', end: lastElement })
+        }
+      } else {
+        segments.push({ type: 'line', end: elements[lastIdx] })
+      }
+    }
+  }
+
+  // Convert segments back to points for compatibility with existing rendering
+  // We sample the cubic beziers to produce smooth points
+  return sampleSegmentsToPoints(elements[0], segments)
+}
+
+/**
+ * Sample cubic bezier segments into a dense point array for rendering.
+ * This maintains compatibility with the existing Point[]-based render pipeline.
+ */
+function sampleSegmentsToPoints(start: Element, segments: Segment[]): Point[] {
+  const points: Point[] = [{ x: start.x, y: start.y, w: start.pressure }]
+
+  for (const seg of segments) {
+    if (seg.type === 'line') {
+      points.push({ x: seg.end.x, y: seg.end.y, w: seg.end.pressure })
+    } else if (seg.type === 'cubic') {
+      // Sample the cubic bezier at ~0.5mm intervals
+      const dx = seg.end.x - start.x
+      const dy = seg.end.y - start.y
+      const len = Math.hypot(dx, dy)
+      const steps = Math.max(1, Math.ceil(len / 0.5))
+
+      for (let i = 1; i <= steps; i++) {
+        const t = i / steps
+        const mt = 1 - t
+        const x = mt * mt * mt * start.x + 3 * mt * mt * t * seg.ctrl1.x + 3 * mt * t * t * seg.ctrl2.x + t * t * t * seg.end.x
+        const y = mt * mt * mt * start.y + 3 * mt * mt * t * seg.ctrl1.y + 3 * mt * t * t * seg.ctrl2.y + t * t * t * seg.end.y
+        // Interpolate pressure along the curve
+        const p = mt * mt * mt * start.pressure + 3 * mt * mt * t * seg.ctrl1.pressure + 3 * mt * t * t * seg.ctrl2.pressure + t * t * t * seg.end.pressure
+        points.push({ x, y, w: p })
+      }
+    }
+  }
+
+  return points
+}
+
+/**
+ * Smooth a live stroke using Catmull-Rom (for live preview).
+ * Keeps the last point as the current nib position (no lag).
+ */
+export function liveStrokeGeometryCatmullRom(pts: Point[]): Point[] {
+  if (pts.length < 3) return pts.map((p) => ({ ...p }))
+
+  const elements = pointsToElements(pts)
+  const segments: Segment[] = []
+
+  // Emit first line segment
+  if (elements.length >= 2) {
+    segments.push({ type: 'line', end: elements[1] })
+  }
+
+  // Sliding window - emit up to the second-to-last point for live preview
+  for (let i = 0; i + 3 < elements.length; i++) {
+    const p0 = elements[i]
+    const p1 = elements[i + 1]
+    const p2 = elements[i + 2]
+    const p3 = elements[i + 3]
+    const bezier = catmullRomToCubicBezier(p0, p1, p2, p3)
+    segments.push({
+      type: 'cubic',
+      ctrl1: { ...bezier.cp1, pressure: p1.pressure, timestamp: p1.timestamp },
+      ctrl2: { ...bezier.cp2, pressure: p2.pressure, timestamp: p2.timestamp },
+      end: { ...bezier.end, pressure: p2.pressure, timestamp: p2.timestamp },
+    })
+  }
+
+  // Add the last point as-is for live nib position
+  if (elements.length >= 2) {
+    const last = elements[elements.length - 1]
+    const lastSegment = segments[segments.length - 1]
+    if (lastSegment && (lastSegment.type !== 'line' || lastSegment.end.x !== last.x || lastSegment.end.y !== last.y)) {
+      segments.push({ type: 'line', end: last })
+    }
+  }
+
+  return sampleSegmentsToPoints(elements[0], segments)
+}
 
 /** Drops samples closer together than `min` page units (keeps first and last). */
 export function decimate(pts: Point[], min = 0.35): Point[] {

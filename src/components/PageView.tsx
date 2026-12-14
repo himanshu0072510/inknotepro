@@ -28,6 +28,8 @@ import {
 import { SHAPE_MIN_DRAG, shapeStrokes, type ShapeDrag } from '../ink/shapes'
 import { nibWidthFactor, NIB_PROFILES } from '../ink/nib'
 import { pointsBounds } from '../ink/smooth'
+import { CurvedBuilder } from '../ink/builders'
+import { pointsFromPenPath, type PenPath } from '../ink/penpath'
 import { drawLaser, type LaserPoint } from '../ink/laser'
 import { pageTextSpans, type TextSpan } from '../pdf-text'
 import {
@@ -442,6 +444,8 @@ export default function PageView(props: PageViewProps) {
   /** pointerId that owns the active mode: stray contacts must not drive or end it */
   const modePointerRef = useRef<number | null>(null)
   const drawPtsRef = useRef<Point[]>([])
+  /** CurvedBuilder for Catmull-Rom spline stroke construction (pen tool only) */
+  const curvedBuilderRef = useRef<CurvedBuilder | null>(null)
   const prevPtRef = useRef<{ x: number; y: number } | null>(null)
   /** the straight edge this stroke is locked to, if it began on the ruler's drawing edge */
   const rulerLockRef = useRef<RulerLock | null>(null)
@@ -853,15 +857,28 @@ export default function PageView(props: PageViewProps) {
       for (const s of shapeStrokes(drawShapeRef.current, a, b2, settings, dragModsRef.current)) drawStroke(ctx, s)
       return
     }
-    const live: Stroke = {
-      id: 'live',
-      tool,
-      color: settings.color,
-      width: settings.width,
-      pen: tool === 'pen' ? settings.type : undefined,
-      points: pts,
+
+    // Use CurvedBuilder for pen tool live preview (Catmull-Rom splines)
+    if (tool === 'pen' && curvedBuilderRef.current) {
+      // Set up the pen style for the builder drawing
+      ctx.save()
+      ctx.strokeStyle = settings.color
+      ctx.lineWidth = settings.width
+      ctx.lineCap = 'round'
+      ctx.lineJoin = 'round'
+      curvedBuilderRef.current.draw(ctx)
+      ctx.restore()
+    } else {
+      const live: Stroke = {
+        id: 'live',
+        tool,
+        color: settings.color,
+        width: settings.width,
+        pen: tool === 'pen' ? settings.type : undefined,
+        points: pts,
+      }
+      drawStroke(ctx, live, liveStrokeGeometry(live))
     }
-    drawStroke(ctx, live, liveStrokeGeometry(live))
     // A stroke running along the ruler reports what it measures: how long it has come, and at
     // what angle, on the layer that already follows the nib. Only a locked stroke is measured —
     // a free line is not asking for numbers.
@@ -1753,6 +1770,21 @@ export default function PageView(props: PageViewProps) {
       heldRef.current = false
       drawToolRef.current = tool
       drawSettingsRef.current = settings
+
+      // Initialize CurvedBuilder for pen tool (Catmull-Rom splines)
+      if (tool === 'pen') {
+        curvedBuilderRef.current = new CurvedBuilder()
+        const element = {
+          x: first.x,
+          y: first.y,
+          pressure: 0.5, // initial pressure, will be updated on move
+          timestamp: e.timeStamp,
+        }
+        curvedBuilderRef.current.handleEvent({ type: 'down', element }, e.timeStamp)
+      } else {
+        curvedBuilderRef.current = null
+      }
+
       // First ink now, not on the next animation frame. Waiting for a frame is the one piece
       // of latency a writer can see: the gap between the nib touching the page and the dot
       // appearing under it. Every later sample repaints on the frame it belongs to.
@@ -2015,6 +2047,17 @@ export default function PageView(props: PageViewProps) {
           prevPtRef.current = p
           if (dist > 4) heldRef.current = false
           armHoldTimer()
+
+          // Feed event to CurvedBuilder for pen tool
+          if (drawToolRef.current === 'pen' && curvedBuilderRef.current) {
+            const element = {
+              x: p.x,
+              y: p.y,
+              pressure: Math.min(1, Math.max(0, npt.w)), // clamp pressure to 0-1
+              timestamp: ev.timeStamp,
+            }
+            curvedBuilderRef.current.handleEvent({ type: 'move', element }, ev.timeStamp)
+          }
         }
         scheduleLive()
         return
@@ -2119,6 +2162,22 @@ export default function PageView(props: PageViewProps) {
         rulerLockRef.current = null
         modeRef.current = null
         clearLive()
+
+        // Finalize CurvedBuilder for pen tool
+        let penPath: PenPath | null = null
+        if (tool === 'pen' && curvedBuilderRef.current) {
+          const finalElement = pts.length > 0 ? {
+            x: pts[pts.length - 1].x,
+            y: pts[pts.length - 1].y,
+            pressure: Math.min(1, Math.max(0, pts[pts.length - 1].w)),
+            timestamp: performance.now(),
+          } : null
+          if (finalElement) {
+            curvedBuilderRef.current.handleEvent({ type: 'up', element: finalElement }, performance.now())
+          }
+          penPath = curvedBuilderRef.current.toPath()
+          curvedBuilderRef.current = null
+        }
         if (tool === 'shape') {
           const [a, b] = pts
           if (a && b && Math.hypot(b.x - a.x, b.y - a.y) >= SHAPE_MIN_DRAG) {
@@ -2139,7 +2198,8 @@ export default function PageView(props: PageViewProps) {
           color: drawSettingsRef.current.color,
           width: drawSettingsRef.current.width,
           pen: tool === 'pen' ? drawSettingsRef.current.type : undefined,
-          points: pts,
+          // Use PenPath points if available (from CurvedBuilder), otherwise use raw points
+          points: penPath ? pointsFromPenPath(penPath) : pts,
         }
         // Gesture recognition (pen only)
         if (tool === 'pen') {
@@ -2322,6 +2382,8 @@ export default function PageView(props: PageViewProps) {
         drawPtsRef.current = []
         prevPtRef.current = null
         rulerLockRef.current = null
+        // Clean up CurvedBuilder
+        curvedBuilderRef.current = null
         clearLive()
         paintInkFull()
       } else if (mode === 'erase') {

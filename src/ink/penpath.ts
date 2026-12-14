@@ -172,3 +172,33 @@ export function drawPenPath(ctx: CanvasRenderingContext2D, path: PenPath): void 
     }
   }
 }
+
+/**
+ * Convert Catmull-Rom spline segment to Cubic Bezier.
+ * Ported from rnote's cubbez.rs.
+ * Given 4 points p0, p1, p2, p3, creates a cubic bezier from p1 to p2
+ * with control points that match the Catmull-Rom spline.
+ */
+export function catmullRomToCubicBezier(
+  p0: Element,
+  p1: Element,
+  p2: Element,
+  p3: Element,
+  tension = 1.0
+): { start: Element; cp1: Element; cp2: Element; end: Element } {
+  const start = p1;
+  const cp1 = {
+    x: p1.x + (p2.x - p0.x) / (6 * tension),
+    y: p1.y + (p2.y - p0.y) / (6 * tension),
+    pressure: p1.pressure,
+    timestamp: p1.timestamp,
+  };
+  const cp2 = {
+    x: p2.x - (p3.x - p1.x) / (6 * tension),
+    y: p2.y - (p3.y - p1.y) / (6 * tension),
+    pressure: p2.pressure,
+    timestamp: p2.timestamp,
+  };
+  const end = p2;
+  return { start, cp1, cp2, end };
+}
