@@ -2200,6 +2200,8 @@ export default function PageView(props: PageViewProps) {
           pen: tool === 'pen' ? drawSettingsRef.current.type : undefined,
           // Use PenPath points if available (from CurvedBuilder), otherwise use raw points
           points: penPath ? pointsFromPenPath(penPath) : pts,
+          // Mark strokes from PenPath as already smooth to avoid double-smoothing
+          fromPenPath: !!penPath,
         }
         // Gesture recognition (pen only)
         if (tool === 'pen') {

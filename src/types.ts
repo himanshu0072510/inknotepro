@@ -137,6 +137,8 @@ export interface Stroke {
   text?: TextRun
   /** a picture; when present the stroke is drawn as that picture, not as a line of ink */
   picture?: PictureRun
+  /** true if points were generated from PenPath (already smooth, skip re-smoothing) */
+  fromPenPath?: boolean
 }
 
 export type TemplateId = 'blank' | 'lined' | 'grid' | 'dotted' | 'cornell' | 'staves' | 'weekly' | 'isometric'

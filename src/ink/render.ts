@@ -412,8 +412,16 @@ export function strokeGeometry(s: Stroke): Point[] {
     pts = decimate(s.points)
   } else {
     // Use Catmull-Rom for pen strokes, convolution for highlighter (softer)
+    // BUT: skip smoothing if points are from PenPath (already smooth)
     if (s.tool === 'pen') {
-      pts = smoothPointsCatmullRom(decimate(s.points))
+      const decimated = decimate(s.points)
+      if (s.fromPenPath) {
+        // Points already smooth from PenPath - use as-is (only decimate)
+        pts = decimated
+      } else {
+        // Legacy raw points - apply Catmull-Rom smoothing
+        pts = smoothPointsCatmullRom(decimated)
+      }
     } else {
       pts = smoothPoints(decimate(s.points))
     }

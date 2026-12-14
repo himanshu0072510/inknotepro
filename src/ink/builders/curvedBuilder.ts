@@ -162,7 +162,9 @@ export class CurvedBuilder {
         const p2 = this.state.pending[2]
         const p3 = this.state.pending[3]
 
-        const bezier = catmullRomToCubicBezier(p0, p1, p2, p3)
+        // Use higher tension (1.5) to reduce control point overshoot
+      // This prevents polygon fill artifacts (self-intersections) with variable-width strokes
+      const bezier = catmullRomToCubicBezier(p0, p1, p2, p3, 1.5)
 
         this.segments.push({
           type: 'cubic',
