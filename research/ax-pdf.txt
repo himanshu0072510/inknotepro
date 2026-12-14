@@ -1,0 +1,420 @@
+RootWebArea: PDF Annotation App | Goodnotes
+generic: 
+heading: Review PDFs without the friction
+paragraph: 
+link: Start Free
+heading: PDF annotation, built for living documents
+heading: Built for the way you work
+StaticText: Review PDFs without the friction
+StaticText: Write naturally. Find instantly. Share confidently.
+heading: Make every PDF easier to work with
+heading: A notebook experience our users love
+heading: Ready to annotate PDFs the smarter way?
+heading: Discover more of Goodnotes' tools and features
+heading: FAQs
+heading: What is PDF annotation software?
+image: 
+heading: Can I annotate PDFs and share them with others?
+heading: Can I search within my annotated PDFs?
+heading: Does Goodnotes work for individual professionals and teams?
+heading: What types of documents can I annotate?
+heading: Can I type as well as handwrite on PDFs?
+heading: Can I use Goodnotes across devices?
+link: 
+heading: Product
+link: PDF Annotation
+link: AI Productivity
+link: Collaboration
+link: Meeting notes
+link: Audio Recordings
+link: Quicknotes
+link: Notetaking
+link: Whiteboard
+link: Text Documents
+heading: Industries
+link: AEC
+link: Legal
+link: Professional Services
+link: Government/NGO
+link: Marketing & Events
+link: Students
+link: Education
+heading: Resources
+link: Help Center
+link: Case Studies
+link: Marketplace
+link: Learning Center
+link: Research
+link: Partnerships
+link: Legal & Compliance
+link: Join the Discord
+link: Discord Guideline
+link: Trust Center
+link: US Cafe Takeover
+link: For AI Assistants
+heading: Getting Started
+link: Pricing
+link: Sign in
+link: Start free
+link: Contact sales
+heading: Downloads
+link: Goodnotes for iOS/iPadOS
+link: Goodnotes for Mac
+link: Goodnotes for Windows
+link: Goodnotes for Android
+link: Goodnotes for Web
+link: Goodnotes Stickers
+link: Goodnotes for Android/ Windows/iOS
+StaticText: PDF annotation, built for living documents
+StaticText: Handwrite, highlight, and comment naturally, then instantly search, refine, and share your annotated PDFs without losing context.
+image: Stylized logo combining letters M and A in black with a serif font.
+image: Black and white line drawing of a person holding a heart with hands above and below it.
+image: GoodNotes logo featuring stylized letters ZDK and the word LINER beside a silver geometric design.
+image: White code symbol next to the word WAKESTART on black background.
+image: Capital Institute for Hearing & Balance logo with an ear graphic and sound waves.
+image: Text reading 'PILOT' in bold black letters on white background.
+image: One Workplace logo with stylized text and circular design elements.
+image: HABAU GROUP company name in bold black uppercase letters.
+image: GoodNotes logo with black background and stacked text reading GoodNotes Open House Architect.
+image: IKK Classic logo with stylized circle design and lowercase letters.
+image: Stylized black marlin fish logo above the word Miami in black script font.
+image: Hakuten
+image: Nippon Steel logo with stylized geometric icon and Japanese text below.
+StaticText: Built for the way you work
+InlineTextBox: Review PDFs without the friction
+InlineTextBox: Write naturally. Find instantly. Share confidently.
+StaticText: Start Free
+StaticText: Make every PDF easier to work with
+StaticText: A notebook experience our users love
+StaticText: Ready to annotate PDFs the smarter way?
+StaticText: Try Goodnotes with a 30 day free trial
+StaticText: Discover more of Goodnotes' tools and features
+link: Project kickoff timeline with tasks, impact statement, and roles of CEO, Design Lead, and Engineering Lead.
+heading: Shared Documents
+link: Learn more →
+link: Digital interior design board with mid-century chairs, color palette, sketches, and living room photos.
+heading: Whiteboards
+link: Screen showing meeting notes, recording timer at 12 seconds, with handwritten project plan and colored labels.
+heading: Audio Notes
+link: Diagram of a project workflow with action items like market signals, feasibility, and strategy planning.
+heading: AI Productivity
+StaticText: FAQs
+StaticText: What is PDF annotation software?
+StaticText: Can I annotate PDFs and share them with others?
+StaticText: Can I search within my annotated PDFs?
+StaticText: Does Goodnotes work for individual professionals and teams?
+StaticText: What types of documents can I annotate?
+StaticText: Can I type as well as handwrite on PDFs?
+StaticText: Can I use Goodnotes across devices?
+link: Goodnotes
+link: About
+link: Careers
+link: Press
+link: Contact us
+link: The GoodBlog
+link: Cookie Preference
+StaticText: Product
+StaticText: PDF Annotation
+StaticText: AI Productivity
+StaticText: Collaboration
+StaticText: Meeting notes
+StaticText: Audio Recordings
+StaticText: Quicknotes
+StaticText: Notetaking
+StaticText: Whiteboard
+StaticText: Text Documents
+heading: Use Cases
+link: Project planning
+link: Knowledge sharing
+link: Brainstorming sessions
+StaticText: Industries
+StaticText: AEC
+StaticText: Legal
+StaticText: Professional Services
+StaticText: Government/NGO
+StaticText: Marketing & Events
+StaticText: Students
+StaticText: Education
+StaticText: Resources
+StaticText: Help Center
+StaticText: Case Studies
+StaticText: Marketplace
+StaticText: Learning Center
+StaticText: Research
+StaticText: Partnerships
+StaticText: Legal & Compliance
+StaticText: Join the Discord
+StaticText: Discord Guideline
+StaticText: Trust Center
+StaticText: US Cafe Takeover
+StaticText: For AI Assistants
+StaticText: Getting Started
+StaticText: Pricing
+StaticText: Sign in
+StaticText: Start free
+StaticText: Contact sales
+StaticText: Downloads
+StaticText: Goodnotes for iOS/iPadOS
+StaticText: Goodnotes for Mac
+StaticText: Goodnotes for Windows
+StaticText: Goodnotes for Android
+StaticText: Goodnotes for Web
+StaticText: Goodnotes Stickers
+StaticText: Goodnotes for Android/ Windows/iOS
+StaticText: © 2026 Goodnotes. All rights reserved.
+InlineTextBox: PDF annotation, built for living 
+InlineTextBox: documents
+InlineTextBox: Handwrite, highlight, and comment naturally, then instantly 
+InlineTextBox: search, refine, and share your annotated PDFs without losing 
+InlineTextBox: context.
+InlineTextBox: Built for the way you work
+tablist: 
+InlineTextBox: Start Free
+InlineTextBox: Make every PDF easier to work with
+InlineTextBox: A notebook experience our users love
+StaticText: “It’s a great tool for collaborating on notes and keeping them synced across devices. I find its PDF tools and editing features to be excellent. It’s good to keep the notes synced between devices and use them on the go.”
+StaticText: Aditya A
+StaticText: Business Analyst
+StaticText: “Goodnotes has the best writing experience using Apple Pencil so far. You don’t have to lug your notebook around anymore; an iPad is more than enough. I also like that you can add PDFs and files to a section and keep them separate rather than embedded in notes, which makes it much easier to organize and review annotated documents.”
+StaticText: Alibek C
+StaticText: CFO
+StaticText: "I prep for surgeries by highlighting PDFs in Goodnotes on one side of my screen while typing up key points in Google Docs on the other. If I need to check something mid-procedure, I pull my notes up on my phone in read-only mode. Having everything synced across devices gives me a level of flexibility I didn't have before.”
+StaticText: Frederick
+StaticText: Doctor, Singapore
+InlineTextBox: Ready to annotate PDFs the smarter way?
+InlineTextBox: Try Goodnotes with a 30 day free trial
+InlineTextBox: Discover more of Goodnotes' tools and 
+InlineTextBox: features
+image: Project kickoff timeline with tasks, impact statement, and roles of CEO, Design Lead, and Engineering Lead.
+StaticText: Shared Documents
+StaticText: Collaborate in real-time on docs and PDFs.
+StaticText: Learn more →
+image: Digital interior design board with mid-century chairs, color palette, sketches, and living room photos.
+StaticText: Whiteboards
+StaticText: Infinite canvas for brainstorming and ideation.
+image: Screen showing meeting notes, recording timer at 12 seconds, with handwritten project plan and colored labels.
+StaticText: Audio Notes
+StaticText: Sync audio to your notes so you never miss a detail.
+image: Diagram of a project workflow with action items like market signals, feasibility, and strategy planning.
+StaticText: AI built directly into your work to help you focus on what matters.
+InlineTextBox: FAQs
+InlineTextBox: What is PDF annotation software?
+InlineTextBox: Can I annotate PDFs and share them with others?
+InlineTextBox: Can I search within my annotated PDFs?
+InlineTextBox: Does Goodnotes work for individual professionals and 
+InlineTextBox: teams?
+InlineTextBox: What types of documents can I annotate?
+InlineTextBox: Can I type as well as handwrite on PDFs?
+InlineTextBox: Can I use Goodnotes across devices?
+image: Goodnotes
+StaticText: About
+StaticText: Careers
+StaticText: Press
+StaticText: Contact us
+StaticText: The GoodBlog
+StaticText: Cookie Preference
+InlineTextBox: Product
+InlineTextBox: PDF Annotation
+InlineTextBox: AI Productivity
+InlineTextBox: Collaboration
+InlineTextBox: Meeting notes
+InlineTextBox: Audio Recordings
+InlineTextBox: Quicknotes
+InlineTextBox: Notetaking
+InlineTextBox: Whiteboard
+InlineTextBox: Text Documents
+StaticText: Use Cases
+StaticText: Project planning
+StaticText: Knowledge sharing
+StaticText: Brainstorming sessions
+InlineTextBox: Industries
+InlineTextBox: AEC
+InlineTextBox: Legal
+InlineTextBox: Professional Services
+InlineTextBox: Government/NGO
+InlineTextBox: Marketing & Events
+InlineTextBox: Students
+InlineTextBox: Education
+InlineTextBox: Resources
+InlineTextBox: Help Center
+InlineTextBox: Case Studies
+InlineTextBox: Marketplace
+InlineTextBox: Learning Center
+InlineTextBox: Research
+InlineTextBox: Partnerships
+InlineTextBox: Legal & Compliance
+InlineTextBox: Join the Discord
+InlineTextBox: Discord Guideline
+InlineTextBox: Trust Center
+InlineTextBox: US Cafe Takeover
+InlineTextBox: For AI Assistants
+InlineTextBox: Getting Started
+InlineTextBox: Pricing
+InlineTextBox: Sign in
+InlineTextBox: Start free
+InlineTextBox: Contact sales
+InlineTextBox: Downloads
+InlineTextBox: Goodnotes for iOS/iPadOS
+InlineTextBox: Goodnotes for Mac
+InlineTextBox: Goodnotes for Windows
+InlineTextBox: Goodnotes for Android
+InlineTextBox: Goodnotes for Web
+InlineTextBox: Goodnotes Stickers
+InlineTextBox: Goodnotes for Android/ 
+InlineTextBox: Windows/iOS
+InlineTextBox: © 2026 Goodnotes. All rights reserved.
+tab: Stop fighting clunky PDF tools Skip printing pages or struggling with other tools. Add precise feedback exactly where it matters. Highlight clauses, circle changes, sketch ideas, and leave margin notes directly on the document. Learn more →
+tab: Simplify messy review cycles Keep feedback in one place, not buried in email threads. Show exactly what you mean with visual markup, not long text explanations. Learn more →
+tab: Find the right document, fast In Goodnotes, your handwriting is searchable. Find annotations across your PDFs instantly and keep every document organised and easy to retrieve. Learn more →
+tabpanel: Stop fighting clunky PDF tools Skip printing pages or struggling with other tools. Add precise feedback exactly where it matters. Highlight clauses, circle changes, sketch ideas, and leave margin notes directly on the document. Learn more →
+heading: Add any PDF and start marking it up
+image: App screen showing a large 'Import' button with a download arrow icon in the center.
+image: Screenshot showing word failure circled in pink and handwritten note pointing to meeting agenda text.
+heading: Write the way you think
+heading: From notes to next steps
+image: Screenshot of Terms & Conditions v.3 document with a comment from Chelsea saying it is ready to be shared.
+InlineTextBox: “It’s a great tool for 
+InlineTextBox: collaborating on notes and 
+InlineTextBox: keeping them synced across 
+InlineTextBox: devices. I find its PDF tools and 
+InlineTextBox: editing features to be excellent. 
+InlineTextBox: It’s good to keep the notes 
+InlineTextBox: synced between devices and use 
+InlineTextBox: them on the go.”
+InlineTextBox: Aditya A
+InlineTextBox: Business Analyst
+InlineTextBox: “Goodnotes has the best writing 
+InlineTextBox: experience using Apple Pencil so 
+InlineTextBox: far. You don’t have to lug your 
+InlineTextBox: notebook around anymore; an 
+InlineTextBox: iPad is more than enough. I also 
+InlineTextBox: like that you can add PDFs and 
+InlineTextBox: files to a section and keep them 
+InlineTextBox: separate rather than embedded 
+InlineTextBox: in notes, which makes it much 
+InlineTextBox: easier to organize and review 
+InlineTextBox: annotated documents.”
+InlineTextBox: Alibek C
+InlineTextBox: CFO
+InlineTextBox: "I prep for surgeries by 
+InlineTextBox: highlighting PDFs in Goodnotes 
+InlineTextBox: on one side of my screen while 
+InlineTextBox: typing up key points in Google 
+InlineTextBox: Docs on the other. If I need to 
+InlineTextBox: check something mid-
+InlineTextBox: procedure, I pull my notes up on 
+InlineTextBox: my phone in read-only mode. 
+InlineTextBox: Having everything synced across 
+InlineTextBox: devices gives me a level of 
+InlineTextBox: flexibility I didn't have before.”
+InlineTextBox: Frederick
+InlineTextBox: Doctor, Singapore
+InlineTextBox: Shared Documents
+InlineTextBox: Collaborate in real-time on docs 
+InlineTextBox: and PDFs.
+InlineTextBox: Learn more →
+InlineTextBox: Whiteboards
+InlineTextBox: Infinite canvas for brainstorming 
+InlineTextBox: and ideation.
+InlineTextBox: Audio Notes
+InlineTextBox: Sync audio to your notes so you 
+InlineTextBox: never miss a detail.
+InlineTextBox: AI built directly into your work to 
+InlineTextBox: help you focus on what matters.
+InlineTextBox: About
+InlineTextBox: Careers
+InlineTextBox: Press
+InlineTextBox: Contact us
+InlineTextBox: The GoodBlog
+InlineTextBox: Cookie Preference
+InlineTextBox: Use Cases
+InlineTextBox: Project planning
+InlineTextBox: Knowledge sharing
+InlineTextBox: Brainstorming sessions
+combobox: Language Switcher: English
+button: Main Menu
+heading: Stop fighting clunky PDF tools
+heading: Simplify messy review cycles
+heading: Find the right document, fast
+image: Digital document with text highlighted and annotated with a green circle and yellow marker tool.
+StaticText: Add any PDF and start marking it up
+StaticText: Import contracts, reports, presentations, forms, or personal documents and naturally annotate them in seconds.
+StaticText: Write the way you think
+StaticText: Handwrite, highlight and type directly on your PDFs with ease. All the freedom of pen and paper but with the power of digital notes.
+StaticText: From notes to next steps
+StaticText: Turn handwritten feedback into searchable insights. Stay organised and easily share polished annotated PDFs wherever you work.
+generic: Language selected: English
+listbox: Language list
+StaticText: Stop fighting clunky PDF tools
+StaticText: Skip printing pages or struggling with other tools. Add precise feedback exactly where it matters. Highlight clauses, circle changes, sketch ideas, and leave margin notes directly on the document.
+StaticText: Simplify messy review cycles
+StaticText: Keep feedback in one place, not buried in email threads. Show exactly what you mean with visual markup, not long text explanations.
+StaticText: Find the right document, fast
+StaticText: In Goodnotes, your handwriting is searchable. Find annotations across your PDFs instantly and keep every document organised and easy to retrieve.
+InlineTextBox: Add any PDF and start 
+InlineTextBox: marking it up
+InlineTextBox: Import contracts, reports, 
+InlineTextBox: presentations, forms, or 
+InlineTextBox: personal documents and 
+InlineTextBox: naturally annotate them in 
+InlineTextBox: seconds.
+InlineTextBox: Write the way you 
+InlineTextBox: think
+InlineTextBox: Handwrite, highlight and type 
+InlineTextBox: directly on your PDFs with 
+InlineTextBox: ease. All the freedom of pen 
+InlineTextBox: and paper but with the power 
+InlineTextBox: of digital notes.
+InlineTextBox: From notes to next 
+InlineTextBox: steps
+InlineTextBox: Turn handwritten feedback 
+InlineTextBox: into searchable insights. Stay 
+InlineTextBox: organised and easily share 
+InlineTextBox: polished annotated PDFs 
+InlineTextBox: wherever you work.
+link: English
+option: 日本語
+option: Deutsch
+option: Français
+option: 한국어
+option: Español
+option: Português
+InlineTextBox: Stop fighting clunky PDF tools
+InlineTextBox: Skip printing pages or struggling 
+InlineTextBox: with other tools. Add precise 
+InlineTextBox: feedback exactly where it matters. 
+InlineTextBox: Highlight clauses, circle changes, 
+InlineTextBox: sketch ideas, and leave margin 
+InlineTextBox: notes directly on the document.
+InlineTextBox: Simplify messy review cycles
+InlineTextBox: Keep feedback in one place, not 
+InlineTextBox: buried in email threads. Show 
+InlineTextBox: exactly what you mean with 
+InlineTextBox: visual markup, not long text 
+InlineTextBox: explanations.
+InlineTextBox: Find the right document, fast
+InlineTextBox: In Goodnotes, your handwriting 
+InlineTextBox: is searchable. Find annotations 
+InlineTextBox: across your PDFs instantly and 
+InlineTextBox: keep every document organised 
+InlineTextBox: and easy to retrieve.
+StaticText: English
+link: 日本語
+link: Deutsch
+link: Français
+link: 한국어
+link: Español
+link: Português
+InlineTextBox: English
+StaticText: 日本語
+StaticText: Deutsch
+StaticText: Français
+StaticText: 한국어
+StaticText: Español
+StaticText: Português
+InlineTextBox: 日本語
+InlineTextBox: Deutsch
+InlineTextBox: Français
+InlineTextBox: 한국어
+InlineTextBox: Español
+InlineTextBox: Português

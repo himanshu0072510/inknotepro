@@ -1,0 +1,464 @@
+RootWebArea: Digital whiteboard feature for teams | Goodnotes
+generic: 
+heading: A powerful interactive digital whiteboard seamlessly connected to your notes and documents
+paragraph: 
+link: Start Free
+heading: Whiteboard: Infinite space for big ideas 
+heading: Why use Whiteboard in Goodnotes
+StaticText: A powerful interactive digital whiteboard seamlessly connected to your notes and documents
+StaticText: Expand your thinking and turn ideas into action
+heading: Built for any industry
+heading: Core Features
+heading: How Whiteboard helps our users
+heading: Try Goodnotes for your team today
+heading: FAQs
+heading: Is Whiteboard a separate product from Goodnotes?
+image: 
+heading: What is Whiteboard used for?
+heading: Can teams work together live on Whiteboard?
+heading: Does it support mind mapping and business frameworks?
+heading: How is this different from physical or standalone whiteboards?
+link: 
+heading: Product
+link: PDF Annotation
+link: AI Productivity
+link: Collaboration
+link: Meeting notes
+link: Audio Recordings
+link: Quicknotes
+link: Notetaking
+link: Whiteboard
+link: Text Documents
+heading: Industries
+link: AEC
+link: Legal
+link: Professional Services
+link: Government/NGO
+link: Marketing & Events
+link: Students
+link: Education
+heading: Resources
+link: Help Center
+link: Case Studies
+link: Marketplace
+link: Learning Center
+link: Research
+link: Partnerships
+link: Legal & Compliance
+link: Join the Discord
+link: Discord Guideline
+link: Trust Center
+link: US Cafe Takeover
+link: For AI Assistants
+heading: Getting Started
+link: Pricing
+link: Sign in
+link: Start free
+link: Contact sales
+heading: Downloads
+link: Goodnotes for iOS/iPadOS
+link: Goodnotes for Mac
+link: Goodnotes for Windows
+link: Goodnotes for Android
+link: Goodnotes for Web
+link: Goodnotes Stickers
+link: Goodnotes for Android/ Windows/iOS
+StaticText: Whiteboard: Infinite space for big ideas 
+StaticText: Create, plan and brainstorm on an infinite canvas with Goodnotes' digital whiteboard, ensuring your ideas have space to come to life.
+image: Stylized logo combining letters M and A in black with a serif font.
+image: Black and white line drawing of a person holding a heart with hands above and below it.
+image: GoodNotes logo featuring stylized letters ZDK and the word LINER beside a silver geometric design.
+image: White code symbol next to the word WAKESTART on black background.
+image: Capital Institute for Hearing & Balance logo with an ear graphic and sound waves.
+image: Text reading 'PILOT' in bold black letters on white background.
+image: One Workplace logo with stylized text and circular design elements.
+image: HABAU GROUP company name in bold black uppercase letters.
+image: GoodNotes logo with black background and stacked text reading GoodNotes Open House Architect.
+image: IKK Classic logo with stylized circle design and lowercase letters.
+image: Stylized black marlin fish logo above the word Miami in black script font.
+image: Hakuten
+image: Nippon Steel logo with stylized geometric icon and Japanese text below.
+StaticText: Why use Whiteboard in Goodnotes
+InlineTextBox: A powerful interactive digital whiteboard 
+InlineTextBox: seamlessly connected to your notes and 
+InlineTextBox: documents
+InlineTextBox: Expand your thinking and turn ideas into action
+StaticText: Start Free
+StaticText: Built for any industry
+link: Architectural floor plan with handwritten notes: Re-measure onsite and sticky notes with task reminders.
+heading: Architecture, Engineering, and Construction
+link: Learn more →
+link: Digital lesson plan with trimester goals, sticky notes, mind map, and notes on cross-department planning.
+heading: Education
+link: Diagram showing project compliance structure connecting legal, operating subsidiaries, and holding entity.
+heading: Legal
+link: Annual strategic planning SWOT chart with strengths, weaknesses, opportunities, and threats in color-coded text boxes.
+heading: Government and NGOs
+StaticText: Core Features
+StaticText: How Whiteboard helps our users
+StaticText: Try Goodnotes for your team today
+StaticText: Experience infinite creativity and bring structure to team
+LineBreak: 
+
+StaticText: collaboration in minutes
+heading: Discover more Goodnotes features
+StaticText: FAQs
+StaticText: Is Whiteboard a separate product from Goodnotes?
+StaticText: What is Whiteboard used for?
+StaticText: Can teams work together live on Whiteboard?
+StaticText: Does it support mind mapping and business frameworks?
+StaticText: How is this different from physical or standalone whiteboards?
+link: Goodnotes
+link: About
+link: Careers
+link: Press
+link: Contact us
+link: The GoodBlog
+link: Cookie Preference
+StaticText: Product
+StaticText: PDF Annotation
+StaticText: AI Productivity
+StaticText: Collaboration
+StaticText: Meeting notes
+StaticText: Audio Recordings
+StaticText: Quicknotes
+StaticText: Notetaking
+StaticText: Whiteboard
+StaticText: Text Documents
+heading: Use Cases
+link: Project planning
+link: Knowledge sharing
+link: Brainstorming sessions
+StaticText: Industries
+StaticText: AEC
+StaticText: Legal
+StaticText: Professional Services
+StaticText: Government/NGO
+StaticText: Marketing & Events
+StaticText: Students
+StaticText: Education
+StaticText: Resources
+StaticText: Help Center
+StaticText: Case Studies
+StaticText: Marketplace
+StaticText: Learning Center
+StaticText: Research
+StaticText: Partnerships
+StaticText: Legal & Compliance
+StaticText: Join the Discord
+StaticText: Discord Guideline
+StaticText: Trust Center
+StaticText: US Cafe Takeover
+StaticText: For AI Assistants
+StaticText: Getting Started
+StaticText: Pricing
+StaticText: Sign in
+StaticText: Start free
+StaticText: Contact sales
+StaticText: Downloads
+StaticText: Goodnotes for iOS/iPadOS
+StaticText: Goodnotes for Mac
+StaticText: Goodnotes for Windows
+StaticText: Goodnotes for Android
+StaticText: Goodnotes for Web
+StaticText: Goodnotes Stickers
+StaticText: Goodnotes for Android/ Windows/iOS
+StaticText: © 2026 Goodnotes. All rights reserved.
+InlineTextBox: Whiteboard: Infinite space for 
+InlineTextBox: big ideas 
+InlineTextBox: Create, plan and brainstorm on an infinite canvas with 
+InlineTextBox: Goodnotes' digital whiteboard, ensuring your ideas have space 
+InlineTextBox: to come to life.
+InlineTextBox: Why use Whiteboard in Goodnotes
+tablist: 
+InlineTextBox: Start Free
+InlineTextBox: Built for any industry
+image: Architectural floor plan with handwritten notes: Re-measure onsite and sticky notes with task reminders.
+StaticText: Architecture, Engineering, and Construction
+StaticText: Work through design changes, site constraints, and project decisions in one shared digital whiteboard, keeping sketches, markups, and logistics connected from ideation to build.
+StaticText: Learn more →
+image: Digital lesson plan with trimester goals, sticky notes, mind map, and notes on cross-department planning.
+StaticText: Map lesson plans, organize feedback, and turn curriculum discussions into clear, shared plans without losing context between sessions.
+image: Diagram showing project compliance structure connecting legal, operating subsidiaries, and holding entity.
+StaticText: Structure complex cases visually by mapping arguments, tracking developments, and aligning teams around shared context that carries forward beyond meetings.
+image: Annual strategic planning SWOT chart with strengths, weaknesses, opportunities, and threats in color-coded text boxes.
+StaticText: Government and NGOs
+StaticText: Navigate complex programs by mapping workflows, tracking progress, and evolving interventions together, creating reusable visual artifacts teams can return to over time.
+InlineTextBox: Core Features
+InlineTextBox: How Whiteboard helps our users
+StaticText:  “I really enjoy using Goodnotes for writing notes on my learnings and meeting details; it makes the process easy. The clean interface allows me to see all relevant information in one place, which is incredibly helpful. The whiteboard feature stands out for providing a creative space to brainstorm, plan projects, and add timelines. The ability to sync across devices is a major advantage, allowing me to maintain continuity in my notes and ideas across platforms.”
+StaticText: Madhu K.
+StaticText: Architect
+StaticText: “Functionality inside the Goodnotes app was miles ahead of all of the other apps that we were using, so it was a pretty good no-brainer for the team to jump on board. The best feature that we've got is where we have the cursor and the remote so we can do active and live demonstrations for clients simply just from a notepad.”
+StaticText: Tim Lea
+StaticText: Head of Digital, Pivot Wealth
+StaticText: “I use GoodNotes as a daily work journal and task keeper, which definitely helps with task management with deadlines and planning things in advance. I love being able to create a log to reference what I did on specific days. The customization options, like uploading and using my own journals and templates, are fantastic. I appreciate the cloud saving feature that allows me to view my notes anywhere, whether on my tablet or laptop.”
+StaticText: Edgar T
+StaticText: Workforce Engagement Manager
+InlineTextBox: Try Goodnotes for your team today
+InlineTextBox: Experience infinite creativity and bring structure to team
+InlineTextBox: 
+
+InlineTextBox: collaboration in minutes
+StaticText: Discover more Goodnotes features
+link: Handwritten project kickoff and discovery notes with roles, timelines, and tasks in a 4-week plan.
+InlineTextBox: FAQs
+InlineTextBox: Is Whiteboard a separate product from Goodnotes?
+InlineTextBox: What is Whiteboard used for?
+InlineTextBox: Can teams work together live on Whiteboard?
+InlineTextBox: Does it support mind mapping and business frameworks?
+InlineTextBox: How is this different from physical or standalone 
+InlineTextBox: whiteboards?
+image: Goodnotes
+StaticText: About
+StaticText: Careers
+StaticText: Press
+StaticText: Contact us
+StaticText: The GoodBlog
+StaticText: Cookie Preference
+InlineTextBox: Product
+InlineTextBox: PDF Annotation
+InlineTextBox: AI Productivity
+InlineTextBox: Collaboration
+InlineTextBox: Meeting notes
+InlineTextBox: Audio Recordings
+InlineTextBox: Quicknotes
+InlineTextBox: Notetaking
+InlineTextBox: Whiteboard
+InlineTextBox: Text Documents
+StaticText: Use Cases
+StaticText: Project planning
+StaticText: Knowledge sharing
+StaticText: Brainstorming sessions
+InlineTextBox: Industries
+InlineTextBox: AEC
+InlineTextBox: Legal
+InlineTextBox: Professional Services
+InlineTextBox: Government/NGO
+InlineTextBox: Marketing & Events
+InlineTextBox: Students
+InlineTextBox: Education
+InlineTextBox: Resources
+InlineTextBox: Help Center
+InlineTextBox: Case Studies
+InlineTextBox: Marketplace
+InlineTextBox: Learning Center
+InlineTextBox: Research
+InlineTextBox: Partnerships
+InlineTextBox: Legal & Compliance
+InlineTextBox: Join the Discord
+InlineTextBox: Discord Guideline
+InlineTextBox: Trust Center
+InlineTextBox: US Cafe Takeover
+InlineTextBox: For AI Assistants
+InlineTextBox: Getting Started
+InlineTextBox: Pricing
+InlineTextBox: Sign in
+InlineTextBox: Start free
+InlineTextBox: Contact sales
+InlineTextBox: Downloads
+InlineTextBox: Goodnotes for iOS/iPadOS
+InlineTextBox: Goodnotes for Mac
+InlineTextBox: Goodnotes for Windows
+InlineTextBox: Goodnotes for Android
+InlineTextBox: Goodnotes for Web
+InlineTextBox: Goodnotes Stickers
+InlineTextBox: Goodnotes for Android/ 
+InlineTextBox: Windows/iOS
+InlineTextBox: © 2026 Goodnotes. All rights reserved.
+tab: Visual collaboration without switching tools Stay in the flow with a digital whiteboard. No app switching, just faster visual thinking to keep you or your team’s ideas connected without boundaries. Learn more →
+tab: Built for modern workflows Work through complex ideas together or solo to map concepts, structure decisions, and move from exploration to execution across remote and hybrid teams. Learn more →
+tab: From meetings to ongoing work Return to your Whiteboards at any point to pick up where you left off. Revisit decisions, build on ideas, and maintain momentum over time across multiple canvases. Learn more →
+tabpanel: Visual collaboration without switching tools Stay in the flow with a digital whiteboard. No app switching, just faster visual thinking to keep you or your team’s ideas connected without boundaries. Learn more →
+InlineTextBox: Architecture, Engineering, 
+InlineTextBox: and Construction
+InlineTextBox: Work through design changes, site 
+InlineTextBox: constraints, and project decisions 
+InlineTextBox: in one shared digital whiteboard, 
+InlineTextBox: keeping sketches, markups, and 
+InlineTextBox: logistics connected from ideation 
+InlineTextBox: to build.
+InlineTextBox: Learn more →
+InlineTextBox: Map lesson plans, organize 
+InlineTextBox: feedback, and turn curriculum 
+InlineTextBox: discussions into clear, shared plans 
+InlineTextBox: without losing context between 
+InlineTextBox: sessions.
+InlineTextBox: Structure complex cases visually by 
+InlineTextBox: mapping arguments, tracking 
+InlineTextBox: developments, and aligning teams 
+InlineTextBox: around shared context that carries 
+InlineTextBox: forward beyond meetings.
+InlineTextBox: Government and NGOs
+InlineTextBox: Navigate complex programs by 
+InlineTextBox: mapping workflows, tracking 
+InlineTextBox: progress, and evolving 
+InlineTextBox: interventions together, creating 
+InlineTextBox: reusable visual artifacts teams can 
+InlineTextBox: return to over time.
+heading: An infinite digital whiteboard
+image: Digital whiteboard with color-coded notes and a yellow sticky note about next leadership workshop steps.
+heading: A whiteboard for collaborative sessions
+heading: Templates to kickstart thinking
+image: Interface showing template options for brainstorming with different colored block arrangements.
+InlineTextBox:  “I really enjoy using Goodnotes 
+InlineTextBox: for writing notes on my learnings 
+InlineTextBox: and meeting details; it makes 
+InlineTextBox: the process easy. The clean 
+InlineTextBox: interface allows me to see all 
+InlineTextBox: relevant information in one 
+InlineTextBox: place, which is incredibly helpful. 
+InlineTextBox: The whiteboard feature stands 
+InlineTextBox: out for providing a creative 
+InlineTextBox: space to brainstorm, plan 
+InlineTextBox: projects, and add timelines. The 
+InlineTextBox: ability to sync across devices is a 
+InlineTextBox: major advantage, allowing me to 
+InlineTextBox: maintain continuity in my notes 
+InlineTextBox: and ideas across platforms.”
+InlineTextBox: Madhu K.
+InlineTextBox: Architect
+InlineTextBox: “Functionality inside the 
+InlineTextBox: Goodnotes app was miles ahead 
+InlineTextBox: of all of the other apps that we 
+InlineTextBox: were using, so it was a pretty 
+InlineTextBox: good no-brainer for the team to 
+InlineTextBox: jump on board. The best feature 
+InlineTextBox: that we've got is where we have 
+InlineTextBox: the cursor and the remote so we 
+InlineTextBox: can do active and live 
+InlineTextBox: demonstrations for clients 
+InlineTextBox: simply just from a notepad.”
+InlineTextBox: Tim Lea
+InlineTextBox: Head of Digital, Pivot Wealth
+InlineTextBox: “I use GoodNotes as a daily work 
+InlineTextBox: journal and task keeper, which 
+InlineTextBox: definitely helps with task 
+InlineTextBox: management with deadlines and 
+InlineTextBox: planning things in advance. I love 
+InlineTextBox: being able to create a log to 
+InlineTextBox: reference what I did on specific 
+InlineTextBox: days. The customization options, 
+InlineTextBox: like uploading and using my own 
+InlineTextBox: journals and templates, are 
+InlineTextBox: fantastic. I appreciate the cloud 
+InlineTextBox: saving feature that allows me to 
+InlineTextBox: view my notes anywhere, 
+InlineTextBox: whether on my tablet or laptop.”
+InlineTextBox: Edgar T
+InlineTextBox: Workforce Engagement Manager
+InlineTextBox: Discover more Goodnotes features
+image: Handwritten project kickoff and discovery notes with roles, timelines, and tasks in a 4-week plan.
+StaticText: Capture and organise ideas with handwriting and structured notes.
+StaticText: Text documents
+StaticText: Frictionless typing, flexible documents– ideal for reports, essays, proposals, and proposals.
+InlineTextBox: About
+InlineTextBox: Careers
+InlineTextBox: Press
+InlineTextBox: Contact us
+InlineTextBox: The GoodBlog
+InlineTextBox: Cookie Preference
+InlineTextBox: Use Cases
+InlineTextBox: Project planning
+InlineTextBox: Knowledge sharing
+InlineTextBox: Brainstorming sessions
+combobox: Language Switcher: English
+button: Main Menu
+heading: Visual collaboration without switching tools
+heading: Built for modern workflows
+heading: From meetings to ongoing work
+StaticText: An infinite digital whiteboard
+StaticText: From quick ideation to structured brainstorming sessions, Whiteboard provides infinite space for diagrams, sketches, and visual plans, helping ideas move to plans faster.
+StaticText: A whiteboard for collaborative sessions
+StaticText: Map strategies, structure plans, and visually work through challenges together. Whether you're in remote workshops, hybrid meetings, or cross-functional sessions, updates sync instantly across participants and devices so everyone stays aligned.
+StaticText: Templates to kickstart thinking
+StaticText: Skip the setup and get to work with ready made layouts for meetings, mind maps or project planning.
+InlineTextBox: Capture and organise ideas with 
+InlineTextBox: handwriting and structured notes.
+InlineTextBox: Text documents
+InlineTextBox: Frictionless typing, flexible 
+InlineTextBox: documents– ideal for reports, essays, 
+InlineTextBox: proposals, and proposals.
+generic: Language selected: English
+listbox: Language list
+StaticText: Visual collaboration without switching tools
+StaticText: Stay in the flow with a digital whiteboard. No app switching, just faster visual thinking to keep you or your team’s ideas connected without boundaries.
+StaticText: Built for modern workflows
+StaticText: Work through complex ideas together or solo to map concepts, structure decisions, and move from exploration to execution across remote and hybrid teams.
+StaticText: From meetings to ongoing work
+StaticText: Return to your Whiteboards at any point to pick up where you left off. Revisit decisions, build on ideas, and maintain momentum over time across multiple canvases.
+InlineTextBox: An infinite digital 
+InlineTextBox: whiteboard
+InlineTextBox: From quick ideation to 
+InlineTextBox: structured brainstorming 
+InlineTextBox: sessions, Whiteboard 
+InlineTextBox: provides infinite space for 
+InlineTextBox: diagrams, sketches, and 
+InlineTextBox: visual plans, helping ideas 
+InlineTextBox: move to plans faster.
+InlineTextBox: A whiteboard for 
+InlineTextBox: collaborative sessions
+InlineTextBox: Map strategies, structure 
+InlineTextBox: plans, and visually work 
+InlineTextBox: through challenges together. 
+InlineTextBox: Whether you're in remote 
+InlineTextBox: workshops, hybrid meetings, 
+InlineTextBox: or cross-functional sessions, 
+InlineTextBox: updates sync instantly across 
+InlineTextBox: participants and devices so 
+InlineTextBox: everyone stays aligned.
+InlineTextBox: Templates to kickstart 
+InlineTextBox: thinking
+InlineTextBox: Skip the setup and get to 
+InlineTextBox: work with ready made 
+InlineTextBox: layouts for meetings, mind 
+InlineTextBox: maps or project planning.
+link: English
+option: 日本語
+option: Deutsch
+option: Français
+option: 한국어
+option: Español
+option: Português
+InlineTextBox: Visual collaboration without 
+InlineTextBox: switching tools
+InlineTextBox: Stay in the flow with a digital 
+InlineTextBox: whiteboard. No app switching, just 
+InlineTextBox: faster visual thinking to keep you or 
+InlineTextBox: your team’s ideas connected 
+InlineTextBox: without boundaries.
+InlineTextBox: Built for modern workflows
+InlineTextBox: Work through complex ideas 
+InlineTextBox: together or solo to map 
+InlineTextBox: concepts, structure decisions, 
+InlineTextBox: and move from exploration to 
+InlineTextBox: execution across remote and 
+InlineTextBox: hybrid teams.
+InlineTextBox: From meetings to ongoing 
+InlineTextBox: work
+InlineTextBox: Return to your Whiteboards at 
+InlineTextBox: any point to pick up where you 
+InlineTextBox: left off. Revisit decisions, build on 
+InlineTextBox: ideas, and maintain momentum 
+InlineTextBox: over time across multiple 
+InlineTextBox: canvases.
+StaticText: English
+link: 日本語
+link: Deutsch
+link: Français
+link: 한국어
+link: Español
+link: Português
+InlineTextBox: English
+StaticText: 日本語
+StaticText: Deutsch
+StaticText: Français
+StaticText: 한국어
+StaticText: Español
+StaticText: Português
+InlineTextBox: 日本語
+InlineTextBox: Deutsch
+InlineTextBox: Français
+InlineTextBox: 한국어
+InlineTextBox: Español
+InlineTextBox: Português

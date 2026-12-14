@@ -1,0 +1,499 @@
+RootWebArea: Goodnotes | Notes Reimagined | Note-Taking App
+generic: 
+heading: Take Goodnotes wherever you work
+paragraph: 
+link: Start Free
+heading: Built for any kind of work
+heading: Write, type, sketch, or speak
+heading: Write better than you would on paper
+heading: Annotate PDFs without friction
+heading: Pick up where you left off - on any device
+image: Green toggle switch with shield and checkmark icon over blurred files and folders in background.
+heading: Enterprise-grade security and compliance
+heading: Try a more flexible way to work
+heading: Why customers love using Goodnotes
+heading: Tools that support real workflows
+heading: Ideas weren't meant to sit still
+link: 
+heading: Product
+link: PDF Annotation
+link: AI Productivity
+link: Collaboration
+link: Meeting notes
+link: Audio Recordings
+link: Quicknotes
+link: Notetaking
+link: Whiteboard
+link: Text Documents
+heading: Industries
+link: AEC
+link: Legal
+link: Professional Services
+link: Government/NGO
+link: Marketing & Events
+link: Students
+link: Education
+heading: Resources
+link: Help Center
+link: Case Studies
+link: Marketplace
+link: Learning Center
+link: Research
+link: Partnerships
+link: Legal & Compliance
+link: Join the Discord
+link: Discord Guideline
+link: Trust Center
+link: US Cafe Takeover
+link: For AI Assistants
+heading: Getting Started
+link: Pricing
+link: Sign in
+link: Start free
+link: Contact sales
+heading: Downloads
+link: Goodnotes for iOS/iPadOS
+link: Goodnotes for Mac
+link: Goodnotes for Windows
+link: Goodnotes for Android
+link: Goodnotes for Web
+link: Goodnotes Stickers
+link: Goodnotes for Android/ Windows/iOS
+StaticText: Take Goodnotes wherever you work
+StaticText: The ultimate note-taking experience for professionals who rely on a tablet
+tablist: 
+image: Stylized logo combining letters M and A in black with a serif font.
+image: Black and white line drawing of a person holding a heart with hands above and below it.
+image: GoodNotes logo featuring stylized letters ZDK and the word LINER beside a silver geometric design.
+image: White code symbol next to the word WAKESTART on black background.
+image: Capital Institute for Hearing & Balance logo with an ear graphic and sound waves.
+image: Text reading 'PILOT' in bold black letters on white background.
+image: One Workplace logo with stylized text and circular design elements.
+image: HABAU GROUP company name in bold black uppercase letters.
+image: GoodNotes logo with black background and stacked text reading GoodNotes Open House Architect.
+image: IKK Classic logo with stylized circle design and lowercase letters.
+image: Stylized black marlin fish logo above the word Miami in black script font.
+image: Hakuten
+image: Nippon Steel logo with stylized geometric icon and Japanese text below.
+StaticText: Built for any kind of work
+StaticText: Write, type, sketch, or speak
+StaticText: Other apps make you take notes their way. Goodnotes lets you capture your thoughts however they come to you.
+StaticText: Write better than you would on paper
+StaticText: Only Goodnotes was truly made for the tablet, so you'll love the way you write. Rest your hand, write quickly, cross out to erase, or convert to text.
+StaticText: Annotate PDFs without friction
+StaticText: Mark up any contract, brief or report just as you would on paper. Search annotations, collab with your team, and export if needed.
+StaticText: Pick up where you left off - on any device
+StaticText: Most apps make it tough to leave your desk. Goodnotes lets you start on your tablet, continue on your phone, and finish on your laptop.
+StaticText: Enterprise-grade security and compliance
+StaticText: Admin controls, encryption, and privacy-first design so you can collaborate, innovate, and share sensitive data confidently.
+StaticText: Try a more flexible way to work
+heading: Goodnotes AI takes messy thinking to finished work
+StaticText: Why customers love using Goodnotes
+StaticText: Tools that support real workflows
+link: Diagram explaining cloud computing and its service models: IaaS, PaaS, SaaS with descriptions.
+link: Learn more →
+link: Interior design board showing mid-century chairs, texture samples, sketches, and a dining room photo.
+heading: Innovate securely
+heading: Protecting your work, wherever it lives
+link: Circular GDPR emblem with yellow stars and text 'EU General Data Protection Regulation' on blue background.
+link: California Consumer Privacy Act (CCPA) logo with a lock and a California state silhouette.
+link: ISO 27001 Certified text with a checkmark inside an eye-shaped outline logo.
+link: AICPA SOC 2 Type II Certified security badge logo.
+StaticText: Ideas weren't meant to sit still
+image: 
+link: Goodnotes
+link: About
+link: Careers
+link: Press
+link: Contact us
+link: The GoodBlog
+link: Cookie Preference
+StaticText: Product
+StaticText: PDF Annotation
+StaticText: AI Productivity
+StaticText: Collaboration
+StaticText: Meeting notes
+StaticText: Audio Recordings
+StaticText: Quicknotes
+StaticText: Notetaking
+StaticText: Whiteboard
+StaticText: Text Documents
+heading: Use Cases
+link: Project planning
+link: Knowledge sharing
+link: Brainstorming sessions
+StaticText: Industries
+StaticText: AEC
+StaticText: Legal
+StaticText: Professional Services
+StaticText: Government/NGO
+StaticText: Marketing & Events
+StaticText: Students
+StaticText: Education
+StaticText: Resources
+StaticText: Help Center
+StaticText: Case Studies
+StaticText: Marketplace
+StaticText: Learning Center
+StaticText: Research
+StaticText: Partnerships
+StaticText: Legal & Compliance
+StaticText: Join the Discord
+StaticText: Discord Guideline
+StaticText: Trust Center
+StaticText: US Cafe Takeover
+StaticText: For AI Assistants
+StaticText: Getting Started
+StaticText: Pricing
+StaticText: Sign in
+StaticText: Start free
+StaticText: Contact sales
+StaticText: Downloads
+StaticText: Goodnotes for iOS/iPadOS
+StaticText: Goodnotes for Mac
+StaticText: Goodnotes for Windows
+StaticText: Goodnotes for Android
+StaticText: Goodnotes for Web
+StaticText: Goodnotes Stickers
+StaticText: Goodnotes for Android/ Windows/iOS
+StaticText: © 2026 Goodnotes. All rights reserved.
+InlineTextBox: Take Goodnotes wherever you work
+InlineTextBox: The ultimate note-taking experience for professionals who rely 
+InlineTextBox: on a tablet
+StaticText: Start Free
+tab: Whiteboard
+tab: PDF Annotation
+tab: Documents
+tab: Notebooks
+tabpanel: Notebooks
+InlineTextBox: Built for any kind of work
+InlineTextBox: Write, type, sketch, or speak
+InlineTextBox: Other apps make you take notes their way. Goodnotes lets 
+InlineTextBox: you capture your thoughts however they come to you.
+InlineTextBox: Write better than you would on 
+InlineTextBox: paper
+InlineTextBox: Only Goodnotes was truly made for the tablet, so you'll love 
+InlineTextBox: the way you write. Rest your hand, write quickly, cross out to 
+InlineTextBox: erase, or convert to text.
+InlineTextBox: Annotate PDFs without friction
+InlineTextBox: Mark up any contract, brief or report just as you would on 
+InlineTextBox: paper. Search annotations, collab with your team, and 
+InlineTextBox: export if needed.
+InlineTextBox: Pick up where you left off - on 
+InlineTextBox: any device
+InlineTextBox: Most apps make it tough to leave your desk. Goodnotes lets 
+InlineTextBox: you start on your tablet, continue on your phone, and finish 
+InlineTextBox: on your laptop.
+InlineTextBox: Enterprise-grade security and 
+InlineTextBox: compliance
+InlineTextBox: Admin controls, encryption, and privacy-first design so you 
+InlineTextBox: can collaborate, innovate, and share sensitive data 
+InlineTextBox: confidently.
+InlineTextBox: Try a more flexible way to work
+StaticText: Goodnotes AI takes messy thinking to finished work
+InlineTextBox: Why customers love using Goodnotes
+StaticText: “Using Goodnotes, we have our own personalized templates, so we all use the exact same sheets to communicate the same information across patients, across providers, and across team members. It helps us make sure that we are speaking in one voice. I would scream from the rooftops and recommend Goodnotes to anybody”
+StaticText: Dr. Candice Ortiz
+StaticText: Co-founder, Capital Institute of Hearing & Balance
+StaticText: “Goodnotes was the perfect solution for us. It’s become the main tool for communication between our employees on-site and those at our offices. It has created a perfect bridge for us between analog and digital processes.”
+StaticText: Fabian Langer
+StaticText: Carpenter and timber construction engineer, Z.D.K. Langer
+StaticText: “Goodnotes has delivered exactly what we expected. It has improved our efficiency,
+LineBreak: 
+
+StaticText: raised the quality of our sketches and calculations and significantly reduced the time
+StaticText: spent revising, scanning and reissuing documents.”
+StaticText: Daniel Ferguson
+StaticText: Structural Engineer, M.A. McCloskey Ltd Consulting Engineers
+StaticText: “Functionality inside the Goodnotes app was miles ahead of all of the other apps that we were using, so it was a pretty good no-brainer for the team to jump on board. The best feature that we've got is where we have the cursor and the remote so we can do active and live demonstrations for clients simply just from a notepad.”
+StaticText: Tim Lea
+StaticText: Head of Digital, Pivot Wealth
+StaticText: “Excellent app to take notes. I like the way it corrects my writing, also the spelling check even if I am handwriting. I love how easy it is to organize all my notes, helping me organize notes for all my projects.”
+StaticText: Eli B
+StaticText: Transformation Manager Medical Devices
+StaticText: “Goodnotes has the best writing experience using Apple Pencil so far. You don’t have to lug your notebook around anymore; an iPad is more than enough. I also like that you can add PDFs and files to a section and keep them separate rather than embedded in notes, which makes it much easier to organize and review annotated documents.”
+StaticText: Alibek C.
+StaticText: CFO
+StaticText: “I appreciate Goodnotes for its convenience during staff meetings, especially when taking feedback from seniors. It allows me to note everything down and organize my thoughts without worrying about forgetting any important details. The convenient user interface stands out, making my experience smooth and efficient. The feature to extract handwritten notes is something I truly value, as it improves my efficiency and ensures that all my notes are easily accessible and readable.”
+StaticText: Sagar V.
+StaticText: Voice Actor
+StaticText: "I prep for surgeries by highlighting PDFs in Goodnotes on one side of my screen while typing up key points in Google Docs on the other. If I need to check something mid-procedure, I pull my notes up on my phone in read-only mode. Having everything synced across devices gives me a level of flexibility I didn't have before.”
+StaticText: Frederick
+StaticText: Doctor, Singapore
+InlineTextBox: Tools that support real workflows
+image: Diagram explaining cloud computing and its service models: IaaS, PaaS, SaaS with descriptions.
+StaticText: Keep work and ideas connected
+StaticText: Notes, diagrams, documents, and decisions stay linked so teams don’t lose context as work evolves.
+StaticText: Learn more →
+image: Interior design board showing mid-century chairs, texture samples, sketches, and a dining room photo.
+StaticText: Collaborate naturally, in real time
+StaticText: Work together in real time using handwriting, typing, and visuals, so everyone can contribute in the way that feels most natural.
+StaticText: Innovate securely
+strong: 
+StaticText: Designed with security, privacy, and compliance in mind—so teams can collaborate freely without compromising standards or governance.
+image: Access settings with a toggle on.
+image: Circular GDPR emblem with yellow stars and text 'EU General Data Protection Regulation' on blue background.
+image: California Consumer Privacy Act (CCPA) logo with a lock and a California state silhouette.
+image: ISO 27001 Certified text with a checkmark inside an eye-shaped outline logo.
+image: AICPA SOC 2 Type II Certified security badge logo.
+InlineTextBox: Ideas weren't meant to sit still
+image: Goodnotes
+StaticText: About
+StaticText: Careers
+StaticText: Press
+StaticText: Contact us
+StaticText: The GoodBlog
+StaticText: Cookie Preference
+InlineTextBox: Product
+InlineTextBox: PDF Annotation
+InlineTextBox: AI Productivity
+InlineTextBox: Collaboration
+InlineTextBox: Meeting notes
+InlineTextBox: Audio Recordings
+InlineTextBox: Quicknotes
+InlineTextBox: Notetaking
+InlineTextBox: Whiteboard
+InlineTextBox: Text Documents
+StaticText: Use Cases
+StaticText: Project planning
+StaticText: Knowledge sharing
+StaticText: Brainstorming sessions
+InlineTextBox: Industries
+InlineTextBox: AEC
+InlineTextBox: Legal
+InlineTextBox: Professional Services
+InlineTextBox: Government/NGO
+InlineTextBox: Marketing & Events
+InlineTextBox: Students
+InlineTextBox: Education
+InlineTextBox: Resources
+InlineTextBox: Help Center
+InlineTextBox: Case Studies
+InlineTextBox: Marketplace
+InlineTextBox: Learning Center
+InlineTextBox: Research
+InlineTextBox: Partnerships
+InlineTextBox: Legal & Compliance
+InlineTextBox: Join the Discord
+InlineTextBox: Discord Guideline
+InlineTextBox: Trust Center
+InlineTextBox: US Cafe Takeover
+InlineTextBox: For AI Assistants
+InlineTextBox: Getting Started
+InlineTextBox: Pricing
+InlineTextBox: Sign in
+InlineTextBox: Start free
+InlineTextBox: Contact sales
+InlineTextBox: Downloads
+InlineTextBox: Goodnotes for iOS/iPadOS
+InlineTextBox: Goodnotes for Mac
+InlineTextBox: Goodnotes for Windows
+InlineTextBox: Goodnotes for Android
+InlineTextBox: Goodnotes for Web
+InlineTextBox: Goodnotes Stickers
+InlineTextBox: Goodnotes for Android/ 
+InlineTextBox: Windows/iOS
+InlineTextBox: © 2026 Goodnotes. All rights reserved.
+InlineTextBox: Start Free
+StaticText: Documents
+StaticText: Notebooks
+InlineTextBox: Goodnotes AI takes messy thinking to 
+InlineTextBox: finished work
+InlineTextBox: “Using Goodnotes, we have our 
+InlineTextBox: own personalized templates, so 
+InlineTextBox: we all use the exact same sheets 
+InlineTextBox: to communicate the same 
+InlineTextBox: information across patients, 
+InlineTextBox: across providers, and across 
+InlineTextBox: team members. It helps us make 
+InlineTextBox: sure that we are speaking in one 
+InlineTextBox: voice. I would scream from the 
+InlineTextBox: rooftops and recommend 
+InlineTextBox: Goodnotes to anybody”
+InlineTextBox: Dr. Candice Ortiz
+InlineTextBox: Co-founder, Capital Institute of Hearing & 
+InlineTextBox: Balance
+InlineTextBox: “Goodnotes was the perfect 
+InlineTextBox: solution for us. It’s become the 
+InlineTextBox: main tool for communication 
+InlineTextBox: between our employees on-site 
+InlineTextBox: and those at our offices. It has 
+InlineTextBox: created a perfect bridge for us 
+InlineTextBox: between analog and digital 
+InlineTextBox: processes.”
+InlineTextBox: Fabian Langer
+InlineTextBox: Carpenter and timber construction 
+InlineTextBox: engineer, Z.D.K. Langer
+InlineTextBox: “Goodnotes has delivered 
+InlineTextBox: exactly what we expected. It has 
+InlineTextBox: improved our efficiency,
+InlineTextBox: 
+
+InlineTextBox: raised the quality of our 
+InlineTextBox: sketches and calculations and 
+InlineTextBox: significantly reduced the time
+InlineTextBox: spent revising, scanning and 
+InlineTextBox: reissuing documents.”
+InlineTextBox: Daniel Ferguson
+InlineTextBox: Structural Engineer, M.A. McCloskey Ltd 
+InlineTextBox: Consulting Engineers
+InlineTextBox: “Functionality inside the 
+InlineTextBox: Goodnotes app was miles ahead 
+InlineTextBox: of all of the other apps that we 
+InlineTextBox: were using, so it was a pretty 
+InlineTextBox: good no-brainer for the team to 
+InlineTextBox: jump on board. The best feature 
+InlineTextBox: that we've got is where we have 
+InlineTextBox: the cursor and the remote so we 
+InlineTextBox: can do active and live 
+InlineTextBox: demonstrations for clients 
+InlineTextBox: simply just from a notepad.”
+InlineTextBox: Tim Lea
+InlineTextBox: Head of Digital, Pivot Wealth
+InlineTextBox: “Excellent app to take notes. I 
+InlineTextBox: like the way it corrects my 
+InlineTextBox: writing, also the spelling check 
+InlineTextBox: even if I am handwriting. I love 
+InlineTextBox: how easy it is to organize all my 
+InlineTextBox: notes, helping me organize 
+InlineTextBox: notes for all my projects.”
+InlineTextBox: Eli B
+InlineTextBox: Transformation Manager Medical Devices
+InlineTextBox: “Goodnotes has the best writing 
+InlineTextBox: experience using Apple Pencil so 
+InlineTextBox: far. You don’t have to lug your 
+InlineTextBox: notebook around anymore; an 
+InlineTextBox: iPad is more than enough. I also 
+InlineTextBox: like that you can add PDFs and 
+InlineTextBox: files to a section and keep them 
+InlineTextBox: separate rather than embedded 
+InlineTextBox: in notes, which makes it much 
+InlineTextBox: easier to organize and review 
+InlineTextBox: annotated documents.”
+InlineTextBox: Alibek C.
+InlineTextBox: CFO
+InlineTextBox: “I appreciate Goodnotes for its 
+InlineTextBox: convenience during staff 
+InlineTextBox: meetings, especially when taking 
+InlineTextBox: feedback from seniors. It allows 
+InlineTextBox: me to note everything down and 
+InlineTextBox: organize my thoughts without 
+InlineTextBox: worrying about forgetting any 
+InlineTextBox: important details. The 
+InlineTextBox: convenient user interface stands 
+InlineTextBox: out, making my experience 
+InlineTextBox: smooth and efficient. The 
+InlineTextBox: feature to extract handwritten 
+InlineTextBox: notes is something I truly value, 
+InlineTextBox: as it improves my efficiency and 
+InlineTextBox: ensures that all my notes are 
+InlineTextBox: easily accessible and readable.”
+InlineTextBox: Sagar V.
+InlineTextBox: Voice Actor
+InlineTextBox: "I prep for surgeries by 
+InlineTextBox: highlighting PDFs in Goodnotes 
+InlineTextBox: on one side of my screen while 
+InlineTextBox: typing up key points in Google 
+InlineTextBox: Docs on the other. If I need to 
+InlineTextBox: check something mid-
+InlineTextBox: procedure, I pull my notes up on 
+InlineTextBox: my phone in read-only mode. 
+InlineTextBox: Having everything synced across 
+InlineTextBox: devices gives me a level of 
+InlineTextBox: flexibility I didn't have before.”
+InlineTextBox: Frederick
+InlineTextBox: Doctor, Singapore
+InlineTextBox: Keep work and ideas connected
+InlineTextBox: Notes, diagrams, documents, and 
+InlineTextBox: decisions stay linked so teams don’t 
+InlineTextBox: lose context as work evolves.
+InlineTextBox: Learn more →
+InlineTextBox: Collaborate naturally, in real 
+InlineTextBox: time
+InlineTextBox: Work together in real time using 
+InlineTextBox: handwriting, typing, and visuals, so 
+InlineTextBox: everyone can contribute in the way 
+InlineTextBox: that feels most natural.
+InlineTextBox: Innovate securely
+StaticText: Protecting your work, wherever it lives
+InlineTextBox: Designed with security, 
+InlineTextBox: privacy, and compliance in 
+InlineTextBox: mind—so teams can 
+InlineTextBox: collaborate freely without 
+InlineTextBox: compromising standards or 
+InlineTextBox: governance.
+InlineTextBox: About
+InlineTextBox: Careers
+InlineTextBox: Press
+InlineTextBox: Contact us
+InlineTextBox: The GoodBlog
+InlineTextBox: Cookie Preference
+InlineTextBox: Use Cases
+InlineTextBox: Project planning
+InlineTextBox: Knowledge sharing
+InlineTextBox: Brainstorming sessions
+combobox: Language Switcher: English
+button: Main Menu
+InlineTextBox: Documents
+InlineTextBox: Notebooks
+Video: 
+tab: Turn questions into answers Search across typed text, handwriting, and sketches to surface the right idea or note in seconds. Learn more →
+tab: Turn notes into a mind map Create clean and clear diagrams to see where your ideas connect Learn more →
+tab: Turn meeting minutes into a project plan Move quickly from conversation to action items with one click Learn more →
+tabpanel: Turn questions into answers Search across typed text, handwriting, and sketches to surface the right idea or note in seconds. Learn more →
+InlineTextBox: Protecting your work, 
+InlineTextBox: wherever it lives
+generic: Language selected: English
+listbox: Language list
+heading: Turn questions into answers
+heading: Turn notes into a mind map
+heading: Turn meeting minutes into a project plan
+link: English
+option: 日本語
+option: Deutsch
+option: ภาษาไทย
+option: Français
+option: 한국어
+option: Español
+option: Português
+StaticText: Turn questions into answers
+StaticText: Search across typed text, handwriting, and sketches to surface the right idea or note in seconds.
+StaticText: Turn notes into a mind map
+StaticText: Create clean and clear diagrams to see where your ideas connect
+StaticText: Turn meeting minutes into a project plan
+StaticText: Move quickly from conversation to action items with one click
+StaticText: English
+link: 日本語
+link: Deutsch
+link: ภาษาไทย
+link: Français
+link: 한국어
+link: Español
+link: Português
+InlineTextBox: Turn questions into answers
+InlineTextBox: Search across typed text, 
+InlineTextBox: handwriting, and sketches to 
+InlineTextBox: surface the right idea or note in 
+InlineTextBox: seconds.
+InlineTextBox: Turn notes into a mind map
+InlineTextBox: Create clean and clear diagrams 
+InlineTextBox: to see where your ideas connect
+InlineTextBox: Turn meeting minutes into a 
+InlineTextBox: project plan
+InlineTextBox: Move quickly from conversation 
+InlineTextBox: to action items with one click
+InlineTextBox: English
+StaticText: 日本語
+StaticText: Deutsch
+StaticText: ภาษาไทย
+StaticText: Français
+StaticText: 한국어
+StaticText: Español
+StaticText: Português
+InlineTextBox: 日本語
+InlineTextBox: Deutsch
+InlineTextBox: ภาษาไทย
+InlineTextBox: Français
+InlineTextBox: 한국어
+InlineTextBox: Español
+InlineTextBox: Português

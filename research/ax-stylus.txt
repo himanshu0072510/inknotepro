@@ -1,0 +1,432 @@
+RootWebArea: Write like it’s paper. Edit like it’s digital | Goodnotes
+generic: 
+heading: Ready for handwriting that keeps up with you?
+paragraph: 
+link: Start Free
+heading: Write like it’s paper. Edit like it’s digital
+heading: Stay in flow from first stroke to final draft
+StaticText: Ready for handwriting that keeps up with you?
+StaticText: See how you can work smarter in minutes.
+heading: Everything you need to write cleaner, faster, and more flexibly
+heading: Why users rely on the Stylus Experience
+StaticText: Try the Stylus Experience today
+heading: Discover more of Goodnotes' tools and features
+heading: FAQ
+heading: How do I use Smart Ink while writing?
+image: 
+heading: Can I edit handwriting without rewriting it?
+heading: How does handwriting reflow work?
+heading: Does spellcheck change my handwriting style?
+heading: What are ‘Scribble to Erase’ and ‘Circle to Lasso’?
+heading: Do the handwriting features work across multiple languages?
+heading: What stylus can I use with Goodnotes?
+link: 
+heading: Product
+link: PDF Annotation
+link: AI Productivity
+link: Collaboration
+link: Meeting notes
+link: Audio Recordings
+link: Quicknotes
+link: Notetaking
+link: Whiteboard
+link: Text Documents
+heading: Industries
+link: AEC
+link: Legal
+link: Professional Services
+link: Government/NGO
+link: Marketing & Events
+link: Students
+link: Education
+heading: Resources
+link: Help Center
+link: Case Studies
+link: Marketplace
+link: Learning Center
+link: Research
+link: Partnerships
+link: Legal & Compliance
+link: Join the Discord
+link: Discord Guideline
+link: Trust Center
+link: US Cafe Takeover
+link: For AI Assistants
+heading: Getting Started
+link: Pricing
+link: Sign in
+link: Start free
+link: Contact sales
+heading: Downloads
+link: Goodnotes for iOS/iPadOS
+link: Goodnotes for Mac
+link: Goodnotes for Windows
+link: Goodnotes for Android
+link: Goodnotes for Web
+link: Goodnotes Stickers
+link: Goodnotes for Android/ Windows/iOS
+StaticText: Write like it’s paper. Edit like it’s digital
+StaticText: Goodnotes is built for stylus-first thinking. Capture ideas naturally, then refine them in seconds with Smart Ink—so your notes stay easy to read and easy to build on as your day moves fast.
+image: Digital stylus pointing at handwritten text 'Meeting Minutes' on a screen with phone sketches and editing icons.
+image: Stylized logo combining letters M and A in black with a serif font.
+image: Black and white line drawing of a person holding a heart with hands above and below it.
+image: GoodNotes logo featuring stylized letters ZDK and the word LINER beside a silver geometric design.
+image: White code symbol next to the word WAKESTART on black background.
+image: Capital Institute for Hearing & Balance logo with an ear graphic and sound waves.
+image: Text reading 'PILOT' in bold black letters on white background.
+image: One Workplace logo with stylized text and circular design elements.
+image: HABAU GROUP company name in bold black uppercase letters.
+image: GoodNotes logo with black background and stacked text reading GoodNotes Open House Architect.
+image: IKK Classic logo with stylized circle design and lowercase letters.
+image: Stylized black marlin fish logo above the word Miami in black script font.
+image: Hakuten
+image: Nippon Steel logo with stylized geometric icon and Japanese text below.
+StaticText: Stay in flow from first stroke to final draft
+InlineTextBox: Ready for handwriting that keeps up with 
+InlineTextBox: you?
+InlineTextBox: See how you can work smarter in minutes.
+StaticText: Start Free
+StaticText: Everything you need to write cleaner, faster, and more flexibly
+StaticText: Why users rely on the Stylus Experience
+InlineTextBox: Try the Stylus Experience 
+InlineTextBox: today
+StaticText: Discover more of Goodnotes' tools and features
+link: Diagram of a project workflow with action items like market signals, feasibility, and strategy planning.
+heading: AI Productivity
+link: Learn more →
+link: Digital mood board for interior design with furniture sketches, photos of chairs, room decor, and text notes.
+heading: Whiteboards
+link: Project kickoff timeline with tasks, impact statement, and roles of CEO, Design Lead, and Engineering Lead.
+heading: Shared Documents
+link: Screenshot of a business performance report with text highlighting and PDF annotation tools at the bottom.
+heading: PDF Annotation
+StaticText: FAQ
+StaticText: How do I use Smart Ink while writing?
+StaticText: Can I edit handwriting without rewriting it?
+StaticText: How does handwriting reflow work?
+StaticText: Does spellcheck change my handwriting style?
+StaticText: What are ‘Scribble to Erase’ and ‘Circle to Lasso’?
+StaticText: Do the handwriting features work across multiple languages?
+StaticText: What stylus can I use with Goodnotes?
+link: Goodnotes
+link: About
+link: Careers
+link: Press
+link: Contact us
+link: The GoodBlog
+link: Cookie Preference
+StaticText: Product
+StaticText: PDF Annotation
+StaticText: AI Productivity
+StaticText: Collaboration
+StaticText: Meeting notes
+StaticText: Audio Recordings
+StaticText: Quicknotes
+StaticText: Notetaking
+StaticText: Whiteboard
+StaticText: Text Documents
+heading: Use Cases
+link: Project planning
+link: Knowledge sharing
+link: Brainstorming sessions
+StaticText: Industries
+StaticText: AEC
+StaticText: Legal
+StaticText: Professional Services
+StaticText: Government/NGO
+StaticText: Marketing & Events
+StaticText: Students
+StaticText: Education
+StaticText: Resources
+StaticText: Help Center
+StaticText: Case Studies
+StaticText: Marketplace
+StaticText: Learning Center
+StaticText: Research
+StaticText: Partnerships
+StaticText: Legal & Compliance
+StaticText: Join the Discord
+StaticText: Discord Guideline
+StaticText: Trust Center
+StaticText: US Cafe Takeover
+StaticText: For AI Assistants
+StaticText: Getting Started
+StaticText: Pricing
+StaticText: Sign in
+StaticText: Start free
+StaticText: Contact sales
+StaticText: Downloads
+StaticText: Goodnotes for iOS/iPadOS
+StaticText: Goodnotes for Mac
+StaticText: Goodnotes for Windows
+StaticText: Goodnotes for Android
+StaticText: Goodnotes for Web
+StaticText: Goodnotes Stickers
+StaticText: Goodnotes for Android/ Windows/iOS
+StaticText: © 2026 Goodnotes. All rights reserved.
+InlineTextBox: Write like it’s paper. Edit like 
+InlineTextBox: it’s digital
+InlineTextBox: Goodnotes is built for stylus-first thinking. Capture ideas 
+InlineTextBox: naturally, then refine them in seconds with Smart Ink—so your 
+InlineTextBox: notes stay easy to read and easy to build on as your day moves 
+InlineTextBox: fast.
+InlineTextBox: Stay in flow from first stroke to final draft
+tablist: 
+InlineTextBox: Start Free
+InlineTextBox: Everything you need to write cleaner, 
+InlineTextBox: faster, and more flexibly
+InlineTextBox: Why users rely on the Stylus Experience
+StaticText: “I absolutely love how perfectly Goodnotes works with the Apple Pencil — the writing feels super smooth and responsive. Goodnotes helps me keep all my handwritten notes, PDFs, and class materials in one place, so I don’t have to juggle multiple apps. Being able to search my handwriting, organize notebooks, and sync them across devices saves me time and keeps my workflow way more organized.”
+StaticText: Minjeong K.
+StaticText: Senior Researcher
+StaticText: “I like Goodnotes for keeping exhibition notes organised and searchable. It lets me sketch layouts, annotate floorplans, and compile provenance details easily. Handwriting recognition is accurate, and syncing across devices helps me work smoothly between gallery, office, and storage areas. It has replaced my scattered paper files, making it much easier to write reports quickly.”
+StaticText: Professional in Health
+StaticText: Wellness & Fitness
+StaticText: “Excellent app to take notes. I like the way it corrects my writing, also the spelling check even if I am handwriting. I love how easy it is to organize all my notes, helping me organize notes for all my projects.”
+StaticText: Eli B
+StaticText: Transformation Manager Medical Devices
+InlineTextBox: Discover more of Goodnotes' tools 
+InlineTextBox: and features
+image: Diagram of a project workflow with action items like market signals, feasibility, and strategy planning.
+StaticText: Summarize and organize your notes automatically
+StaticText: Learn more →
+image: Digital mood board for interior design with furniture sketches, photos of chairs, room decor, and text notes.
+StaticText: Whiteboards
+StaticText: An infinite canvas for brainstorming and ideation
+image: Project kickoff timeline with tasks, impact statement, and roles of CEO, Design Lead, and Engineering Lead.
+StaticText: Shared Documents
+StaticText: Collaborate in real-time on docs and PDFs
+image: Screenshot of a business performance report with text highlighting and PDF annotation tools at the bottom.
+StaticText: Annotate and sign documents directly
+InlineTextBox: FAQ
+InlineTextBox: How do I use Smart Ink while writing?
+InlineTextBox: Can I edit handwriting without rewriting it?
+InlineTextBox: How does handwriting reflow work?
+InlineTextBox: Does spellcheck change my handwriting style?
+InlineTextBox: What are ‘Scribble to Erase’ and ‘Circle to Lasso’?
+InlineTextBox: Do the handwriting features work across multiple 
+InlineTextBox: languages?
+InlineTextBox: What stylus can I use with Goodnotes?
+image: Goodnotes
+StaticText: About
+StaticText: Careers
+StaticText: Press
+StaticText: Contact us
+StaticText: The GoodBlog
+StaticText: Cookie Preference
+InlineTextBox: Product
+InlineTextBox: PDF Annotation
+InlineTextBox: AI Productivity
+InlineTextBox: Collaboration
+InlineTextBox: Meeting notes
+InlineTextBox: Audio Recordings
+InlineTextBox: Quicknotes
+InlineTextBox: Notetaking
+InlineTextBox: Whiteboard
+InlineTextBox: Text Documents
+StaticText: Use Cases
+StaticText: Project planning
+StaticText: Knowledge sharing
+StaticText: Brainstorming sessions
+InlineTextBox: Industries
+InlineTextBox: AEC
+InlineTextBox: Legal
+InlineTextBox: Professional Services
+InlineTextBox: Government/NGO
+InlineTextBox: Marketing & Events
+InlineTextBox: Students
+InlineTextBox: Education
+InlineTextBox: Resources
+InlineTextBox: Help Center
+InlineTextBox: Case Studies
+InlineTextBox: Marketplace
+InlineTextBox: Learning Center
+InlineTextBox: Research
+InlineTextBox: Partnerships
+InlineTextBox: Legal & Compliance
+InlineTextBox: Join the Discord
+InlineTextBox: Discord Guideline
+InlineTextBox: Trust Center
+InlineTextBox: US Cafe Takeover
+InlineTextBox: For AI Assistants
+InlineTextBox: Getting Started
+InlineTextBox: Pricing
+InlineTextBox: Sign in
+InlineTextBox: Start free
+InlineTextBox: Contact sales
+InlineTextBox: Downloads
+InlineTextBox: Goodnotes for iOS/iPadOS
+InlineTextBox: Goodnotes for Mac
+InlineTextBox: Goodnotes for Windows
+InlineTextBox: Goodnotes for Android
+InlineTextBox: Goodnotes for Web
+InlineTextBox: Goodnotes Stickers
+InlineTextBox: Goodnotes for Android/ 
+InlineTextBox: Windows/iOS
+InlineTextBox: © 2026 Goodnotes. All rights reserved.
+tab: Write naturally, refine instantly Goodnotes gives you a smooth, responsive writing experience with built-in spellcheck—then helps you clean things up without rewriting from scratch, all while retaining the look and feel of your own handwriting. Learn more →
+tab: Keep your notes neatly formatted Adjust the width and alignment of your handwriting, and your notes automatically reformat—so paragraphs and lists stay intact even after edits. Learn more →
+tab: Make quick edits without switching tools Select handwriting with a simple gesture, then copy, paste, move it or add spaces—perfect for easily re-organising your notes. Learn more →
+tabpanel: Write naturally, refine instantly Goodnotes gives you a smooth, responsive writing experience with built-in spellcheck—then helps you clean things up without rewriting from scratch, all while retaining the look and feel of your own handwriting. Learn more →
+heading: Write freely, then tidy up in seconds 
+image: Stylus pointing at 'Straighten Line' icon above handwritten text 'Increase daily active users' on digital note.
+image: Handwritten phrase 'Increase daily active users' circled and converted to digital text on screen.
+heading: Handwriting to text conversion
+heading: Gesture-first editing
+image: Stylus erasing the word 'development' with a blue scribble on a digital note app.
+InlineTextBox: “I absolutely love how perfectly 
+InlineTextBox: Goodnotes works with the Apple 
+InlineTextBox: Pencil — the writing feels super 
+InlineTextBox: smooth and responsive. 
+InlineTextBox: Goodnotes helps me keep all my 
+InlineTextBox: handwritten notes, PDFs, and 
+InlineTextBox: class materials in one place, so I 
+InlineTextBox: don’t have to juggle multiple 
+InlineTextBox: apps. Being able to search my 
+InlineTextBox: handwriting, organize 
+InlineTextBox: notebooks, and sync them 
+InlineTextBox: across devices saves me time 
+InlineTextBox: and keeps my workflow way 
+InlineTextBox: more organized.”
+InlineTextBox: Minjeong K.
+InlineTextBox: Senior Researcher
+InlineTextBox: “I like Goodnotes for keeping 
+InlineTextBox: exhibition notes organised and 
+InlineTextBox: searchable. It lets me sketch 
+InlineTextBox: layouts, annotate floorplans, and 
+InlineTextBox: compile provenance details 
+InlineTextBox: easily. Handwriting recognition is 
+InlineTextBox: accurate, and syncing across 
+InlineTextBox: devices helps me work smoothly 
+InlineTextBox: between gallery, office, and 
+InlineTextBox: storage areas. It has replaced my 
+InlineTextBox: scattered paper files, making it 
+InlineTextBox: much easier to write reports 
+InlineTextBox: quickly.”
+InlineTextBox: Professional in Health
+InlineTextBox: Wellness & Fitness
+InlineTextBox: “Excellent app to take notes. I 
+InlineTextBox: like the way it corrects my 
+InlineTextBox: writing, also the spelling check 
+InlineTextBox: even if I am handwriting. I love 
+InlineTextBox: how easy it is to organize all my 
+InlineTextBox: notes, helping me organize 
+InlineTextBox: notes for all my projects.”
+InlineTextBox: Eli B
+InlineTextBox: Transformation Manager Medical Devices
+InlineTextBox: Summarize and organize your 
+InlineTextBox: notes automatically
+InlineTextBox: Learn more →
+InlineTextBox: Whiteboards
+InlineTextBox: An infinite canvas for 
+InlineTextBox: brainstorming and ideation
+InlineTextBox: Shared Documents
+InlineTextBox: Collaborate in real-time on docs 
+InlineTextBox: and PDFs
+InlineTextBox: Annotate and sign documents 
+InlineTextBox: directly
+InlineTextBox: About
+InlineTextBox: Careers
+InlineTextBox: Press
+InlineTextBox: Contact us
+InlineTextBox: The GoodBlog
+InlineTextBox: Cookie Preference
+InlineTextBox: Use Cases
+InlineTextBox: Project planning
+InlineTextBox: Knowledge sharing
+InlineTextBox: Brainstorming sessions
+combobox: Language Switcher: English
+button: Main Menu
+heading: Write naturally, refine instantly
+heading: Keep your notes neatly formatted
+heading: Make quick edits without switching tools
+image: Handwritten word 'Reviewed' with a spelling suggestion toolbar showing options like Renewed and Ignore.
+StaticText: Write freely, then tidy up in seconds 
+StaticText: Straighten and align handwriting, adjust spacing, and reshape paragraphs without losing your original style—Smart Ink Notes Organisation means your notes look polished, even when you’re working quickly.
+LineBreak: 
+
+StaticText: Handwriting to text conversion
+StaticText: Convert handwritten notes into clean, editable text for sharing, or turning ideas instantly into clear and clear text documents
+StaticText: Gesture-first editing
+StaticText: Use natural pen gestures like Scribble To Erase and Circle To Lasso notes and diagrams so you can edit at the speed you think.
+generic: Language selected: English
+listbox: Language list
+StaticText: Write naturally, refine instantly
+StaticText: Goodnotes gives you a smooth, responsive writing experience with built-in spellcheck—then helps you clean things up without rewriting from scratch, all while retaining the look and feel of your own handwriting.
+StaticText: Keep your notes neatly formatted
+StaticText: Adjust the width and alignment of your handwriting, and your notes automatically reformat—so paragraphs and lists stay intact even after edits.
+StaticText: Make quick edits without switching tools
+StaticText: Select handwriting with a simple gesture, then copy, paste, move it or add spaces—perfect for easily re-organising your notes.
+InlineTextBox: Write freely, then tidy 
+InlineTextBox: up in seconds 
+InlineTextBox: Straighten and align 
+InlineTextBox: handwriting, adjust spacing, 
+InlineTextBox: and reshape paragraphs 
+InlineTextBox: without losing your original 
+InlineTextBox: style—Smart Ink Notes 
+InlineTextBox: Organisation means your 
+InlineTextBox: notes look polished, even 
+InlineTextBox: when you’re working quickly.
+InlineTextBox: 
+
+InlineTextBox: Handwriting to text 
+InlineTextBox: conversion
+InlineTextBox: Convert handwritten notes 
+InlineTextBox: into clean, editable text for 
+InlineTextBox: sharing, or turning ideas 
+InlineTextBox: instantly into clear and clear 
+InlineTextBox: text documents
+InlineTextBox: Gesture-first editing
+InlineTextBox: Use natural pen gestures like 
+InlineTextBox: Scribble To Erase and Circle 
+InlineTextBox: To Lasso notes and diagrams 
+InlineTextBox: so you can edit at the speed 
+InlineTextBox: you think.
+link: English
+option: 日本語
+option: Deutsch
+option: Français
+option: 한국어
+option: Español
+option: Português
+InlineTextBox: Write naturally, refine instantly
+InlineTextBox: Goodnotes gives you a smooth, 
+InlineTextBox: responsive writing experience with 
+InlineTextBox: built-in spellcheck—then helps you 
+InlineTextBox: clean things up without rewriting 
+InlineTextBox: from scratch, all while retaining the 
+InlineTextBox: look and feel of your own 
+InlineTextBox: handwriting.
+InlineTextBox: Keep your notes neatly 
+InlineTextBox: formatted
+InlineTextBox: Adjust the width and alignment 
+InlineTextBox: of your handwriting, and your 
+InlineTextBox: notes automatically reformat—
+InlineTextBox: so paragraphs and lists stay 
+InlineTextBox: intact even after edits.
+InlineTextBox: Make quick edits without 
+InlineTextBox: switching tools
+InlineTextBox: Select handwriting with a simple 
+InlineTextBox: gesture, then copy, paste, move 
+InlineTextBox: it or add spaces—perfect for 
+InlineTextBox: easily re-organising your notes.
+StaticText: English
+link: 日本語
+link: Deutsch
+link: Français
+link: 한국어
+link: Español
+link: Português
+InlineTextBox: English
+StaticText: 日本語
+StaticText: Deutsch
+StaticText: Français
+StaticText: 한국어
+StaticText: Español
+StaticText: Português
+InlineTextBox: 日本語
+InlineTextBox: Deutsch
+InlineTextBox: Français
+InlineTextBox: 한국어
+InlineTextBox: Español
+InlineTextBox: Português

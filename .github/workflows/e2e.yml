@@ -1,0 +1,27 @@
+# The checks the README describes, run on every push: a dev server, a headless Chrome, and the
+# full CDP suite (see tests/README.md).
+name: e2e
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Start the app and a headless Chrome
+        run: |
+          npm run dev -- --port 5175 --strictPort >/tmp/vite.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:5175/ >/dev/null && break; sleep 1; done
+          google-chrome --headless=new --no-sandbox --disable-dev-shm-usage \
+            --remote-debugging-port=9333 --user-data-dir=/tmp/chrome-ci --password-store=basic about:blank >/tmp/chrome.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:9333/json/version >/dev/null && break; sleep 1; done
+      - run: CDP_PORT=9333 OUT_DIR=/tmp/inknote-e2e npm run test:e2e

@@ -1,0 +1,26 @@
+# Cloudflare Pages headers.
+#
+# The app is a single-page bundle with no external requests: every script, stylesheet, worker and
+# image it needs is served from this origin (the PDF's own text and ink are drawn on canvases).
+# The policy below says exactly that, so an injected script has nowhere to load from and nowhere
+# to send data. `style-src` has to allow inline styles because React writes element styles
+# (cover colours, swatch dots, the text box's size) as style attributes.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data:; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=(), serial=(), midi=(), payment=(), idle-detection=()
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+
+# Hashed assets never change under their name; the worker and the HTML must be revalidated so a
+# new deploy is picked up on the next visit.
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/sw.js
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache

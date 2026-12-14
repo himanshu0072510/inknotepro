@@ -1,0 +1,2917 @@
+/* Marginalia — a writing desk, not a dashboard.
+   Iron-gall ink, printed rule lines, book cloth and paper labels. One saturated chrome colour
+   (bottle green); ochre belongs to the star and the highlighter, never to the chrome. */
+
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/newsreader-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('/fonts/archivo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+    U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Every surface, hairline and shadow below is cut from these tokens. */
+  --bg: #e7e7e0;          /* the desk behind the paper */
+  --panel: #fbfaf5;       /* paper: floating surfaces, cards, sheets */
+  --paper: #fbfaf5;       /* the page's own stock */
+  --muted: #f2f1e9;       /* a sunken fill inside paper — search, hover */
+  --muted-strong: #e6e5db;
+  --line: #d9d9cf;        /* printed rule */
+  --line-strong: #c2c4b7; /* a rule that has to be seen */
+  --text: #1b2422;        /* blue-black ink */
+  --text-dim: #5f6a66;
+  --ink: #1b2422;         /* the default pen's own colour */
+  --accent: #1e4d3f;      /* book cloth */
+  --accent-strong: #163b30; /* cloth, pressed */
+  --accent-soft: #e3ece7; /* cloth wash */
+  --accent-ink: #f7f5ec;  /* type on cloth */
+  --ochre: #c08a1e;       /* the star, and the highlighter's own signal */
+  --danger: #a63a2b;
+  --danger-soft: #f6e7e3;
+  --ok: #2f6b4f;
+  --warn: #9a5b12;
+  --ring-color: #2f6b4f;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 1px rgba(27, 36, 34, 0.05), 0 1px 3px rgba(27, 36, 34, 0.04);
+  --shadow: 0 1px 2px rgba(27, 36, 34, 0.07), 0 12px 28px -14px rgba(27, 36, 34, 0.28);
+  --shadow-lg: 0 2px 4px rgba(27, 36, 34, 0.07), 0 28px 60px -22px rgba(27, 36, 34, 0.38);
+  --ease: cubic-bezier(0.32, 0.72, 0.28, 1);
+  --font-ui: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Newsreader', 'Iowan Old Style', Palatino, 'Palatino Linotype', Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  /* tablet: no rubber-banding / pull-to-refresh while drawing */
+  overscroll-behavior: none;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  color: var(--text);
+  background: var(--bg);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+button,
+input,
+label {
+  /* avoids the 300 ms double-tap delay without killing pinch on the canvas */
+  touch-action: manipulation;
+}
+
+input,
+textarea {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--ring-color);
+  outline-offset: 2px;
+}
+
+/* ------------------------------- buttons -------------------------------- */
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  transition: background 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.icon-btn:hover:not(:disabled) {
+  background: var(--muted);
+}
+
+.icon-btn.active {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.icon-btn.small {
+  width: 28px;
+  height: 28px;
+  font-size: 16px;
+  border-radius: 6px;
+}
+
+.pill-btn {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-weight: 500;
+  font-size: 13.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease), transform 0.1s var(--ease);
+}
+
+.pill-btn:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  background: var(--muted);
+}
+
+.pill-btn:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+
+.pill-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 1px 1px rgba(22, 59, 48, 0.18);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.pill-btn.primary:hover:not(:disabled) {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+
+/* A button that is a word rather than a control: no box until it is touched. */
+.pill-btn.ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--text-dim);
+}
+
+.pill-btn.ghost:hover:not(:disabled) {
+  background: var(--muted);
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.pill-btn.ghost:disabled {
+  background: transparent;
+  border-color: transparent;
+}
+
+.pill-btn.danger {
+  color: var(--danger);
+  border-color: #dcb7b0;
+  background: var(--panel);
+}
+
+.pill-btn.danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+  border-color: #cfa49c;
+}
+
+.pill-btn.small {
+  height: 30px;
+  padding: 0 11px;
+  font-size: 12.5px;
+}
+
+/* ------------------------------- library -------------------------------- */
+
+.library {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.lib-top {
+  flex: none;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 20px 40px 8px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* The monogram: a small cream serif I on a square of book cloth, echoing the app icon. */
+.brand-logo {
+  width: 29px;
+  height: 29px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 2px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: inset 0 0 0 1px rgba(247, 245, 236, 0.15);
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1;
+  flex: none;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 29px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.brand-tagline {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--text-dim);
+}
+
+.lib-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.lib-actions .pill-btn.primary {
+  margin-left: 8px;
+}
+
+/* the search/filter/sort row under the masthead */
+.lib-searchbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 40px 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.lib-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 8px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  flex: 1 1 260px;
+  max-width: 420px;
+  transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+
+.lib-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.lib-search-icon {
+  color: var(--text-dim);
+  font-size: 17px;
+  line-height: 1;
+}
+
+.lib-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--text);
+  outline: none;
+}
+
+.lib-search-input::placeholder {
+  color: var(--text-dim);
+}
+
+.lib-search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.lib-chips {
+  display: flex;
+  gap: 2px;
+}
+
+.lib-chip {
+  position: relative;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 0;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-dim);
+  transition: color 0.15s var(--ease);
+}
+
+.lib-chip::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 5px;
+  height: 2px;
+  background: transparent;
+  transition: background 0.15s var(--ease);
+}
+
+.lib-chip:hover {
+  color: var(--text);
+}
+
+.lib-chip.active {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.lib-chip.active::after {
+  background: var(--accent);
+}
+
+.lib-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.lib-sort select {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.lib-count {
+  flex: none;
+  font-size: 12.5px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.lib-busy {
+  position: fixed;
+  top: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(27, 36, 34, 0.94);
+  color: var(--accent-ink);
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  z-index: 50;
+}
+
+.lib-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 40px 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: #e7efe9;
+  color: var(--ok);
+  border: 1px solid #cddfd3;
+  font-size: 13px;
+}
+
+.lib-note > span:first-child {
+  flex: 1 1 220px;
+}
+
+.lib-note .icon-btn {
+  margin-left: auto;
+  color: inherit;
+}
+
+.lib-note .icon-btn:hover {
+  background: rgba(47, 107, 79, 0.1);
+}
+
+.lib-error {
+  position: fixed;
+  top: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(620px, 92vw);
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid var(--danger-soft);
+  padding: 8px 10px 8px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  box-shadow: var(--shadow);
+  z-index: 60;
+}
+
+.lib-error .icon-btn {
+  color: inherit;
+}
+
+.lib-grid {
+  flex: 1;
+  overflow-y: auto;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 34px 40px 56px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  gap: 30px 26px;
+  align-content: start;
+}
+
+.nb-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nb-cover-wrap {
+  position: relative;
+}
+
+.nb-cover {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 3px 8px 8px 3px;
+  box-shadow:
+    0 1px 1px rgba(27, 36, 34, 0.14),
+    0 12px 24px -14px rgba(27, 36, 34, 0.5);
+  display: flex;
+  align-items: flex-end;
+  padding: 18px 14px 16px 22px;
+  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+  overflow: hidden;
+  text-align: left;
+}
+
+/* the spine: a strip of the same cloth folded back, with a highlight on the fold */
+.nb-cover::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 11px;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.24) 0%,
+    rgba(0, 0, 0, 0.08) 55%,
+    rgba(255, 255, 255, 0.16) 100%
+  );
+  box-shadow: inset -1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* a woven cloth surface and the soft fall of light across the cover */
+.nb-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.03) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 28%, rgba(0, 0, 0, 0.12));
+}
+
+/* the star that keeps a notebook at the top of the library: an ochre seal when it is set */
+.nb-star {
+  position: absolute;
+  top: 9px;
+  left: 13px;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+  color: rgba(247, 245, 236, 0.85);
+  background: transparent;
+  border: none;
+  opacity: 0.4;
+  text-shadow: 0 1px 2px rgba(10, 16, 14, 0.4);
+  transition: opacity 0.15s var(--ease), background 0.15s var(--ease), color 0.15s var(--ease);
+}
+
+.nb-star:hover {
+  opacity: 1;
+  background: rgba(20, 30, 26, 0.3);
+}
+
+/* Wherever the pointer can hover, the covers keep the star quiet until it is wanted — twelve
+   half-lit stars make the shelf a busy place. A finger (which cannot hover) still sees it. */
+@media (hover: hover) and (pointer: fine) {
+  .nb-star {
+    opacity: 0;
+  }
+
+  .nb-cover-wrap:hover .nb-star:not(.on),
+  .nb-star:focus-visible {
+    opacity: 1;
+  }
+}
+
+.nb-star.on {
+  opacity: 1;
+  color: #2a2113;
+  background: var(--ochre);
+  text-shadow: none;
+  box-shadow: 0 1px 2px rgba(27, 36, 34, 0.28);
+}
+
+.nb-cover:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 1px 1px rgba(27, 36, 34, 0.14),
+    0 18px 32px -16px rgba(27, 36, 34, 0.54);
+}
+
+.nb-cover-title {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  color: var(--text);
+  background: var(--paper);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.22;
+  letter-spacing: -0.005em;
+  text-align: left;
+  padding: 10px 12px 11px;
+  border-top: 1px solid var(--line);
+  border-radius: 2px;
+  box-shadow: 0 1px 0 rgba(27, 36, 34, 0.12), inset 0 0 0 1px rgba(27, 36, 34, 0.04);
+  text-shadow: none;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.nb-cover-chip {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  background: var(--paper);
+  color: var(--text-dim);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 4px 7px;
+  border-radius: 2px;
+  box-shadow: 0 1px 0 rgba(27, 36, 34, 0.14);
+}
+
+.nb-info {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 2px;
+}
+
+.nb-info-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+/* The paper label on the cover is the title now; the copy under the book is kept in the DOM for
+   the card's accessible name and for tools that read the shelf, but it does not compete with it. */
+.nb-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.nb-sub {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.nb-sub-date {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.nb-menu-wrap {
+  position: relative;
+}
+
+.nb-menu {
+  position: absolute;
+  right: 0;
+  top: 32px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  padding: 5px;
+  min-width: 164px;
+  z-index: 30;
+  animation: pop-in 0.12s var(--ease);
+}
+
+.menu-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  transition: background 0.12s var(--ease);
+}
+
+.menu-item:hover {
+  background: var(--muted);
+}
+
+.menu-item.danger {
+  color: var(--danger);
+}
+
+.menu-item.danger:hover {
+  background: var(--danger-soft);
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lib-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--text-dim);
+}
+
+.lib-empty-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  color: var(--accent);
+}
+
+.lib-empty-art svg {
+  width: 50px;
+  height: 50px;
+  display: block;
+}
+
+.lib-empty h2 {
+  margin: 8px 0 0;
+  color: var(--text);
+  font-size: 26px;
+}
+
+.lib-empty p {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.lib-empty-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* -------------------------------- trash --------------------------------- */
+
+.trash-list {
+  list-style: none;
+  margin: 0 0 6px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 46vh;
+  overflow-y: auto;
+}
+
+.trash-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+}
+
+.trash-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-right: auto;
+}
+
+.trash-title {
+  font-weight: 600;
+  font-size: 13.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ------------------------------- notebook ------------------------------- */
+
+.notebook {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.toolbar-top {
+  height: 54px;
+  flex: none;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  gap: 12px;
+  z-index: 20;
+}
+
+.tb-left,
+.tb-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.title-input {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 5px 8px;
+  width: min(300px, 30vw);
+  color: var(--text);
+  background: transparent;
+}
+
+.title-input:hover {
+  background: var(--muted);
+}
+
+.title-input:focus {
+  background: var(--panel);
+  border-color: var(--line);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  outline: none;
+}
+
+.btn-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--muted);
+  border-radius: 7px;
+  padding: 2px;
+}
+
+.btn-group .icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 5px;
+}
+
+/* Quiet icon clusters: a hairline separates page tools, file tools and input settings, so the
+   top bar reads as three small instruments rather than one long pill. */
+.tb-cluster {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 2px;
+  padding-left: 8px;
+  border-left: 1px solid var(--line);
+}
+
+.zoom-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-dim);
+  min-width: 42px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.gesture-wrap {
+  position: relative;
+}
+
+.popover {
+  position: absolute;
+  right: 0;
+  top: 42px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 14px;
+  width: 244px;
+  z-index: 40;
+  animation: pop-in 0.14s var(--ease);
+}
+
+.popover-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.outline-list {
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.outline-item {
+  text-align: left;
+  padding: 7px 8px;
+  border-radius: 5px;
+  font-size: 12.5px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.outline-item:hover {
+  background: var(--muted);
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 6px;
+  font-size: 13.5px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.check-row:hover {
+  background: var(--muted);
+}
+
+.stage {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(120% 90% at 50% 38%, rgba(251, 250, 245, 0.6), rgba(231, 231, 224, 0) 68%),
+    repeating-linear-gradient(0deg, rgba(27, 36, 34, 0.01) 0 1px, transparent 1px 3px);
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+}
+
+.page-transform {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+/* A spread: the two halves of a book. The gap is in page units, like `SPREAD_GAP` in
+   NotebookView, so `fit` and the layout agree on how wide the pair is. */
+.spread {
+  display: flex;
+  align-items: flex-start;
+}
+
+.spread.two {
+  gap: 28px;
+}
+
+.page-shadow {
+  border-radius: 2px;
+  box-shadow:
+    0 0 0 1px rgba(27, 36, 34, 0.1),
+    3px 4px 0 -1px #e8e6dc,
+    4px 5px 0 0 rgba(27, 36, 34, 0.13),
+    10px 18px 36px -10px rgba(27, 36, 34, 0.22);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+/* scroll/arrow page turn: the new page slides in from the direction of travel */
+@keyframes page-turn-next {
+  from {
+    transform: translateY(26px);
+    opacity: 0.5;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes page-turn-prev {
+  from {
+    transform: translateY(-26px);
+    opacity: 0.5;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.page-shadow.turn-next {
+  animation: page-turn-next 200ms ease-out;
+}
+
+.page-shadow.turn-prev {
+  animation: page-turn-prev 200ms ease-out;
+}
+
+.page-view {
+  position: relative;
+  touch-action: none;
+}
+
+.page-view canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+}
+
+/* The PDF's own text, laid invisibly over the page image. It only takes the pointer (and
+   only becomes selectable) while the Text tool is on: with any other tool the layer holds
+   nothing, so a pen drag across the page always lays down ink. */
+.pdf-text-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pdf-text-layer span {
+  position: absolute;
+  white-space: pre;
+  color: transparent;
+  transform-origin: 0 0;
+}
+
+.page-view.text-active canvas {
+  pointer-events: none;
+}
+
+.page-view.text-active .pdf-text-layer {
+  pointer-events: auto;
+  user-select: text;
+  cursor: text;
+}
+
+.pdf-text-layer span::selection {
+  background: rgba(30, 77, 63, 0.22);
+}
+
+/* The ruler and the protractor: a plastic edge lying on the page, in page units so it scales
+   with the paper. The face is transparent to the pointer — the pen draws straight through it,
+   which is what lets the nib run along the edge — and only the two knobs are grabbable. It
+   sits above the page's canvases (which would otherwise swallow the knobs' pointers) and below
+   the text editor; the stroke it guides is drawn above its edge anyway. */
+.ruler-overlay {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  transform-origin: 0 0;
+  filter: drop-shadow(0 2px 3px rgba(23, 30, 28, 0.22));
+  touch-action: none;
+}
+
+.ruler-face {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+
+.ruler-plastic {
+  fill: rgba(255, 214, 102, 0.34);
+  stroke: rgba(146, 106, 12, 0.5);
+  stroke-width: 1.4;
+}
+
+.ruler-edge {
+  stroke: rgba(146, 106, 12, 0.72);
+  stroke-width: 1.6;
+}
+
+.ruler-tick {
+  stroke: rgba(72, 53, 8, 0.72);
+  stroke-width: 1.3;
+}
+
+.ruler-num {
+  fill: rgba(60, 44, 8, 0.82);
+  font-size: 9px;
+  font-weight: 600;
+}
+
+/* The knobs stay one size on screen whatever the zoom: `--zoom` is set on the page view. */
+.ruler-handle {
+  position: absolute;
+  pointer-events: auto;
+  width: calc(26px / var(--zoom, 1));
+  height: calc(26px / var(--zoom, 1));
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: calc(1.5px / var(--zoom, 1)) solid rgba(146, 106, 12, 0.75);
+  background: rgba(255, 236, 168, 0.92);
+  box-shadow: 0 calc(1px / var(--zoom, 1)) calc(3px / var(--zoom, 1)) rgba(23, 30, 28, 0.28);
+  cursor: grab;
+  padding: 0;
+}
+
+.ruler-handle::after {
+  content: '';
+  position: absolute;
+  inset: 32%;
+  border-radius: 50%;
+  background: rgba(146, 106, 12, 0.55);
+}
+
+.ruler-handle.turn {
+  cursor: crosshair;
+}
+
+.ruler-handle:active {
+  cursor: grabbing;
+  background: #fff3cf;
+}
+
+/* The box being typed into: a textarea laid over the page in page units, so it inherits the
+   page's zoom and matches the ink it will leave behind. Sized to its content as it grows. */
+.text-editor {
+  position: absolute;
+  z-index: 3;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: 1px dashed var(--accent);
+  outline-offset: 3px;
+  border-radius: 1px;
+  background: rgba(30, 77, 63, 0.04);
+  resize: none;
+  overflow: hidden;
+  pointer-events: auto;
+  caret-color: var(--accent);
+  white-space: pre;
+}
+
+.text-editor::placeholder {
+  color: rgba(95, 106, 102, 0.55);
+}
+
+.page-nav {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  z-index: 15;
+}
+
+.nav-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  font-size: 19px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+}
+
+.nav-btn:hover:not(:disabled) {
+  background: var(--muted);
+}
+
+.nav-btn.add {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.page-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-dim);
+  padding: 0 8px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------- bottom tool pill --------------------------- */
+
+.toolbar-bottom {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow:
+    0 1px 2px rgba(27, 36, 34, 0.07),
+    0 18px 40px -16px rgba(27, 36, 34, 0.36);
+  padding: 7px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  /* `left: 50%` alone caps a shrink-to-fit box at half the viewport, which used to force
+     the pen options to wrap; max-content lets the pill use the full width it is allowed */
+  width: max-content;
+  max-width: min(94vw, 900px);
+  z-index: 16;
+}
+
+.tools {
+  display: flex;
+  gap: 8px;
+}
+
+.tool-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  transition: background 0.13s var(--ease), color 0.13s var(--ease);
+}
+
+/* The straight edge sits in the tool row but is not a tool: same size and hover, its own
+   on/off, so the tool row's active tool stays the one the pen is drawing with. */
+.ruler-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  transition: background 0.13s var(--ease), color 0.13s var(--ease);
+}
+
+.ruler-btn:hover {
+  background: var(--muted);
+}
+
+.ruler-btn.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.tool-btn:hover {
+  background: var(--muted);
+}
+
+.tool-btn.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* The pen palette: every pen with the ink it lays down, opening under the pen button. */
+.pen-wrap {
+  position: relative;
+}
+
+.pen-palette {
+  position: absolute;
+  left: -4px;
+  bottom: calc(100% + 12px);
+  width: 288px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  padding: 12px;
+  z-index: 40;
+  animation: pop-in 0.14s var(--ease);
+}
+
+.pen-palette-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: min(48vh, 390px);
+  overflow-y: auto;
+}
+
+.pen-palette-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px;
+  width: 100%;
+  border-radius: 6px;
+  text-align: left;
+  color: var(--text);
+}
+
+.pen-palette-btn:hover {
+  background: var(--muted);
+}
+
+.pen-palette-btn.active {
+  background: var(--accent-soft);
+}
+
+.pen-palette-ink {
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--muted);
+  flex: none;
+}
+
+.pen-palette-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pen-palette-name {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.pen-palette-hint {
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: var(--text-dim);
+}
+
+.pen-palette-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 8px 0;
+}
+
+.pen-palette-pressure-curve {
+  padding: 4px 0;
+}
+
+.pen-palette-pressure-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+.pen-palette-pressure-select {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+
+.pen-palette-pressure-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  outline: none;
+}
+
+/* The laser pointer's controls: colour, fade time, and the tail's duration and thickness. */
+.laser-opt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.laser-opt-name {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.laser-range {
+  width: 92px;
+  accent-color: var(--accent);
+}
+
+.laser-opt-val {
+  min-width: 32px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tool-options {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 36px;
+  padding: 0 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.swatches {
+  display: flex;
+  gap: 7px;
+}
+
+.pen-types {
+  display: flex;
+  gap: 2px;
+  padding-right: 12px;
+  border-right: 1px solid var(--line);
+}
+
+.pen-type-btn {
+  width: 68px;
+  padding: 3px 4px 4px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  font-size: 10.5px;
+  line-height: 1.15;
+  color: var(--text-dim);
+  transition: background 0.13s var(--ease), color 0.13s var(--ease);
+}
+
+/** The chips a tool offers on one line — the shapes, for now. The pens are not here: they live
+    in the palette the pen button opens, so the row of eight never takes the room the paper
+    needs. */
+.pen-type-btn {
+  background: var(--muted);
+}
+
+.pen-type-btn.active {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.pen-type-btn svg {
+  display: block;
+}
+
+/** Names the nib in hand beside the picker; the chips themselves carry titles. */
+.nib-name {
+  min-width: 62px;
+  font-size: 11.5px;
+  color: var(--text-dim);
+  letter-spacing: 0.005em;
+  /* a nib name is one short word, so it never needs to push the row around */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/** Visible to a screen reader and to `textContent`, invisible on the page. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--line-strong);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.swatch:hover {
+  transform: scale(1.08);
+}
+
+.swatch.active {
+  box-shadow: 0 0 0 2px var(--accent);
+  transform: scale(1.08);
+}
+
+.widths {
+  display: flex;
+  gap: 4px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+
+.width-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.width-btn:hover {
+  background: var(--muted);
+}
+
+.width-btn.active {
+  background: var(--accent-soft);
+}
+
+.dot {
+  border-radius: 999px;
+  background: var(--text);
+  display: block;
+}
+
+.width-btn.active .dot {
+  background: var(--accent-strong);
+}
+
+.bar {
+  width: 22px;
+  border-radius: 999px;
+  background: var(--text);
+  display: block;
+}
+
+.width-btn.active .bar {
+  background: var(--accent-strong);
+}
+
+.eraser-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/** A two-way switch for a tool that behaves in two ways: the eraser's whole-stroke rubber and
+    the partial one sit in one pill, and the active side is the raised one. */
+.seg {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 7px;
+  background: var(--muted);
+}
+
+.seg-btn {
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--text-dim);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s var(--ease), color 0.12s var(--ease);
+}
+
+.seg-btn:hover {
+  color: var(--text);
+}
+
+.seg-btn.active {
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.eraser-option input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.eraser-option input[type='range'] {
+  width: 140px;
+  accent-color: var(--accent);
+}
+
+.hint-text {
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+
+.sel-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ------------------------------ thumbnails ------------------------------ */
+
+.thumbs-panel {
+  position: absolute;
+  top: 54px;
+  right: 0;
+  bottom: 0;
+  width: 176px;
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  z-index: 18;
+  box-shadow: -6px 0 24px rgba(27, 36, 34, 0.05);
+}
+
+.thumbs-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--line);
+}
+
+.thumbs-head .icon-btn {
+  margin-left: auto;
+}
+
+.page-jump {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.page-jump-input {
+  width: 40px;
+  height: 28px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--panel);
+  padding: 0 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.page-jump-total {
+  font-size: 11.5px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.thumbs-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.thumb {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Every page gets the same block and the same height, tools row included, so a rail of mixed
+   portrait and landscape pages (and the one page whose tools are showing) keeps an even
+   rhythm. The page is fitted and centred inside the block by the Thumb canvas itself. */
+.thumb-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 132px;
+  border-radius: 4px;
+  padding: 0;
+  background: none;
+}
+
+.thumb-frame {
+  position: relative;
+  display: block;
+  border-radius: 1px;
+  overflow: hidden;
+  line-height: 0;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px rgba(27, 36, 34, 0.08), 0 2px 6px rgba(27, 36, 34, 0.1);
+}
+
+.thumb.active .thumb-frame {
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 2px 6px rgba(27, 36, 34, 0.12);
+}
+
+.thumb-canvas {
+  display: block;
+}
+
+.thumb-num {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  background: rgba(27, 36, 34, 0.82);
+  color: var(--accent-ink);
+  border-radius: 2px;
+  font-size: 9.5px;
+  font-weight: 500;
+  padding: 2px 5px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+/* reorder/duplicate/delete for the page the rail is showing (and on hover for a mouse). The
+   row keeps its height when hidden, so showing it never shifts the rail. */
+.thumb-tools {
+  display: flex;
+  gap: 4px;
+  height: 24px;
+  visibility: hidden;
+}
+
+.thumb.active .thumb-tools,
+.thumb:hover .thumb-tools {
+  visibility: visible;
+}
+
+.thumb-tool {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text-dim);
+  font-size: 12px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thumb-tool:disabled {
+  opacity: 0.35;
+}
+
+.thumb-tool.del {
+  color: var(--danger);
+}
+
+.add-page-btn {
+  margin: 12px;
+  height: 38px;
+  border-radius: 6px;
+  border: 1px dashed var(--line-strong);
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 12.5px;
+}
+
+.add-page-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+/* -------------------------------- toast --------------------------------- */
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 128px;
+  transform: translateX(-50%);
+  background: rgba(27, 36, 34, 0.95);
+  color: var(--accent-ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  z-index: 60;
+  animation: toast-in 0.18s ease;
+  max-width: 80vw;
+  text-align: center;
+  /* a notification must never swallow a tap meant for the toolbar underneath */
+  pointer-events: none;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* When the page nav steps up above the tool pill, the hint steps up with it. */
+@media (max-width: 1250px) {
+  .toast {
+    bottom: 198px;
+  }
+}
+
+@media (max-width: 760px) {
+  .toast {
+    bottom: 168px;
+  }
+}
+
+/* -------------------------------- modals -------------------------------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 30, 26, 0.46);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px 24px;
+  width: min(460px, 92vw);
+  max-height: 86vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.modal-head h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field > label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-dim);
+  margin-bottom: 7px;
+}
+
+.field input[type='text'],
+.field input:not([type]) {
+  width: 100%;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0 12px;
+  font-size: 14px;
+  background: var(--panel);
+  color: var(--text);
+}
+
+.field input[type='text']:focus,
+.field input:not([type]):focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  outline: none;
+}
+
+.template-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.template-item {
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+.template-item:hover {
+  background: var(--muted);
+}
+
+.template-item.active {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+.tpl-canvas {
+  width: 100%;
+  max-width: 87px;
+  height: auto;
+  border-radius: 2px;
+  border: 1px solid var(--line);
+  display: block;
+}
+
+.cover-grid {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cover-swatch {
+  width: 44px;
+  height: 56px;
+  border-radius: 3px;
+  border: 2px solid var(--paper);
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+
+.cover-swatch.active {
+  box-shadow: 0 0 0 2.5px var(--accent);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+  /* the actions stay reachable when the form is taller than a small window: they ride the
+     bottom of the card and lift off the content underneath them */
+  position: sticky;
+  bottom: -24px;
+  padding: 12px 0 18px;
+  margin-bottom: -24px;
+  background: linear-gradient(to bottom, rgba(251, 250, 245, 0) 0%, var(--panel) 36%);
+}
+
+/* ------------------------------ page setup ------------------------------ */
+
+.paper-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.paper-chip {
+  min-width: 52px;
+  padding: 7px 12px;
+  border-radius: 5px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--muted);
+  transition: background 0.12s var(--ease), box-shadow 0.12s var(--ease);
+}
+
+.paper-chip:hover {
+  background: var(--muted-strong);
+}
+
+.paper-chip.active {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
+  color: var(--accent-strong);
+}
+
+.paper-chip.wide {
+  flex: 1;
+  min-width: 96px;
+}
+
+.paper-grid + .paper-grid {
+  margin-top: 8px;
+}
+
+.pop-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-dim);
+  margin: 14px 0 6px;
+}
+
+.paper-popover {
+  width: 276px;
+  max-height: min(74vh, 560px);
+  overflow-y: auto;
+  padding: 12px 14px 14px;
+}
+
+.paper-popover .popover-title {
+  margin-bottom: 4px;
+}
+
+.paper-popover .swatches,
+.field .swatches {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.popover-hint {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+
+.swatch.custom-color {
+  position: relative;
+  overflow: hidden;
+  background: conic-gradient(#ff6b6b, #ffd93d, #6bcb77, #4d96ff, #b06ab3, #ff6b6b);
+  display: grid;
+  place-items: center;
+}
+
+.swatch.custom-color input {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  opacity: 0;
+  cursor: pointer;
+  padding: 0;
+  border: 0;
+}
+
+.check-row.paper-all {
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding-top: 12px;
+}
+
+/* ------------------------------ loading --------------------------------- */
+
+.loading-screen {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Tablets: the top bar's title gives up some room before the quiet icon clusters run out of
+   width, and the clusters close ranks a little. */
+@media (max-width: 1200px) {
+  .title-input {
+    width: min(210px, 22vw);
+  }
+
+  .tb-right {
+    gap: 3px;
+  }
+
+  .tb-cluster {
+    margin-left: 1px;
+    padding-left: 5px;
+  }
+}
+
+/* A narrow window: the pen options tighten up so they stay on one row rather than wrapping
+   the pill into a taller stack. */
+@media (max-width: 1150px) {
+  .tool-options {
+    gap: 10px;
+  }
+
+  .pen-type-btn {
+    width: 48px;
+    padding: 4px 2px 5px;
+  }
+
+  .pen-type-btn span {
+    display: none;
+  }
+
+  .pen-types {
+    padding-right: 8px;
+  }
+
+  .nib-name {
+    display: none;
+  }
+}
+
+/* Below this width the floating page nav and the centred tool pill cannot share the bottom
+   edge without one of them being pushed off-screen. The nav steps up above the pill instead. */
+@media (max-width: 1250px) {
+  .page-nav {
+    bottom: 138px;
+  }
+}
+
+/* The rail carries the pages itself — thumbnails, add, reorder — and on its side of the screen
+   it would sit on top of the corner nav. While it is open the nav stands down; the pill then
+   fills the freed corner. */
+.notebook.pages-open .page-nav {
+  display: none;
+}
+
+/* ------------------------------- responsive ----------------------------- */
+
+/* Small tablets and narrow windows: the title keeps its place and the tool strip becomes a
+   single swipeable row. Popovers are pinned under the bar so the row can scroll without
+   clipping them. */
+@media (min-width: 761px) and (max-width: 1020px) {
+  .toolbar-top {
+    position: relative;
+  }
+
+  .tb-right {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    gap: 3px;
+  }
+
+  .tb-right::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tb-right > * {
+    flex: none;
+  }
+
+  .toolbar-top::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 9px;
+    width: 18px;
+    height: 36px;
+    background: linear-gradient(to right, rgba(251, 250, 245, 0), var(--panel));
+    pointer-events: none;
+  }
+
+  .toolbar-top .popover {
+    position: fixed;
+    top: 60px;
+    left: auto;
+    right: 12px;
+    width: min(300px, calc(100vw - 24px));
+    max-height: calc(100vh - 76px);
+    overflow-y: auto;
+  }
+
+  .toolbar-bottom {
+    width: 100%;
+    max-width: 760px;
+    bottom: 12px;
+    padding: 6px 8px;
+    border-radius: 10px;
+  }
+
+  .tools {
+    gap: 2px;
+  }
+
+  .tool-btn,
+  .ruler-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .tool-options {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 0 2px 2px;
+    scrollbar-width: none;
+  }
+
+  .tool-options::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tool-options > * {
+    flex: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .lib-top {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px 18px 4px;
+    gap: 10px;
+  }
+
+  /* One visible shelf row instead of three wrapped rows of chrome. New Notebook leads; the
+     less-used actions stay reachable by swiping the row, with the scrollbar kept out of it. */
+  .lib-actions {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -18px;
+    padding: 2px 18px 4px;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent);
+  }
+
+  .lib-actions::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lib-actions .pill-btn {
+    flex: none;
+  }
+
+  .lib-actions .pill-btn.primary {
+    order: -1;
+    margin-left: 0;
+    margin-right: 8px;
+  }
+
+  .brand-name {
+    font-size: 25px;
+  }
+
+  .lib-searchbar {
+    padding: 12px 18px 14px;
+  }
+
+  .lib-grid {
+    padding: 22px 18px 40px;
+    gap: 24px 16px;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  .lib-search-input {
+    font-size: 16px;
+  }
+
+  .lib-note {
+    margin: 0 18px 10px;
+  }
+
+  .nb-cover {
+    padding: 16px 12px 14px 19px;
+  }
+
+  .nb-cover-title {
+    font-size: 16px;
+    padding: 9px 10px 10px;
+  }
+
+  .nb-cover-chip {
+    top: 10px;
+    right: 10px;
+    font-size: 9.5px;
+  }
+
+  /* A two-row top bar on a phone: the title and its state keep one full row, and the tools
+     become a single swipeable strip beneath it. Popovers are pinned below the bar so the strip
+     can scroll without ever clipping one. */
+  .toolbar-top {
+    position: relative;
+    height: auto;
+    flex-wrap: wrap;
+    padding: 6px 8px;
+    gap: 0;
+  }
+
+  /* The tool strip is wider than a phone; a soft edge says there is more to swipe to without
+     adding a scrollbar to the chrome. */
+  .toolbar-top::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 18px;
+    height: 42px;
+    background: linear-gradient(to right, rgba(251, 250, 245, 0), var(--panel));
+    pointer-events: none;
+  }
+
+  .tb-left {
+    width: 100%;
+    height: 44px;
+    gap: 4px;
+  }
+
+  .title-input {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    font-size: 17px;
+  }
+
+  .tb-right {
+    width: 100%;
+    height: 42px;
+    justify-content: flex-start;
+    gap: 2px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+  }
+
+  .tb-right::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tb-right > * {
+    flex: none;
+  }
+
+  .tb-cluster {
+    margin-left: 2px;
+    padding-left: 6px;
+  }
+
+  .toolbar-top .popover {
+    position: fixed;
+    top: 104px;
+    left: 8px;
+    right: 8px;
+    width: auto;
+    max-height: calc(100vh - 116px);
+    overflow-y: auto;
+  }
+
+  .thumbs-panel {
+    top: 100px;
+  }
+
+  .toolbar-bottom {
+    bottom: 8px;
+    max-width: calc(100vw - 12px);
+    padding: 6px 8px;
+    border-radius: 10px;
+  }
+
+  .tools {
+    gap: 2px;
+  }
+
+  .tool-btn,
+  .ruler-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .tool-options {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 0 2px 2px;
+    scrollbar-width: none;
+  }
+
+  .tool-options::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tool-options > * {
+    flex: none;
+  }
+
+  .pen-palette {
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    bottom: 104px;
+    width: auto;
+    max-height: min(56vh, 420px);
+    overflow-y: auto;
+  }
+
+  .page-nav {
+    bottom: 110px;
+  }
+}
+
+/* ------------------------------- reading --------------------------------- */
+
+/* Night mode inverts the page itself — the document reads as dark paper with light ink —
+   while the chrome around it stays in daylight colours. */
+.page-transform.night {
+  /* A trace of lift and contrast keeps the printed rules readable on dark paper instead of
+     letting them invert into near-black. */
+  filter: invert(1) hue-rotate(180deg) brightness(1.28) contrast(0.85);
+}
+
+/* ------------------------------ focus (zen) ------------------------------ */
+
+/* The page alone: the toolbar rows and the rail step aside, and the stage keeps only its page
+   nav — plus one button back out, for a finger with no keyboard in reach. */
+.notebook.focus .toolbar-top,
+.notebook.focus .toolbar-bottom,
+.notebook.focus .thumbs-panel {
+  display: none;
+}
+
+.focus-exit {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  z-index: 16;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+}
+
+.focus-exit:hover {
+  background: var(--muted);
+}
+
+/* The print pass lives in an offscreen frame: the browser's print dialog reads it, and the
+   reader never sees it. */
+.print-frame {
+  position: fixed;
+  width: 0;
+  height: 0;
+  border: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Left-handed: the rail moves to the left and the two toolbar rows mirror, so the clusters a
+   left hand reaches for most (the pen palette, the page controls) are where it expects them. */
+.notebook.hand-left .toolbar-top,
+.notebook.hand-left .toolbar-bottom {
+  flex-direction: row-reverse;
+}
+
+.notebook.hand-left .thumbs-panel {
+  left: 0;
+  right: auto;
+  border-left: none;
+  border-right: 1px solid var(--line);
+  box-shadow: 8px 0 24px rgba(23, 30, 28, 0.06);
+}
+
+.reading-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  background: none;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.reading-row:hover {
+  background: var(--muted);
+}
+
+.reading-row .tick {
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.reading-row .sub {
+  display: block;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--text-dim);
+  font-weight: 400;
+}
+
+/* ------------------------------ save status ----------------------------- */
+
+/* The save indicator next to the title: a dot and a word, so the reader always knows whether
+   the last stroke is on the device. Quiet when everything is saved, amber while writing,
+   red with a Retry when a write failed. */
+.save-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 5px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-dim);
+  background: var(--muted);
+  flex: none;
+}
+
+.save-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ok);
+}
+
+.save-pill.saving .save-dot {
+  background: var(--warn);
+  animation: save-pulse 1s ease-in-out infinite;
+}
+
+.save-pill.error {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.save-pill.error .save-dot {
+  background: var(--danger);
+}
+
+.save-retry {
+  border: none;
+  background: none;
+  padding: 0 2px;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline;
+}
+
+@keyframes save-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* --------------------------- storage health ----------------------------- */
+
+/* One banner for every failure that could lose work — a failed write, a rejected promise —
+   wherever it happened. It stays until a write lands or the reader dismisses it. */
+.health-banner {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 220;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(720px, 94vw);
+  padding: 10px 12px 10px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--danger-soft);
+  border-left: 3px solid var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 12.5px;
+  box-shadow: var(--shadow);
+}
+
+.health-banner[data-health='other'] {
+  border-color: #e3d3b3;
+  border-left-color: var(--warn);
+  background: #f7efdd;
+  color: #6f4a12;
+}
+
+.hb-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.hb-text strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.hb-what {
+  opacity: 0.8;
+  font-size: 11.5px;
+}
+
+.hb-close {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  font-size: 16px;
+  color: inherit;
+}
+
+.hb-close:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+/* ------------------------------ crash screen ---------------------------- */
+
+.crash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  padding: 24px;
+}
+
+.crash-card {
+  width: min(560px, 94vw);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  box-shadow: var(--shadow-lg);
+}
+
+.crash-card h1 {
+  margin: 0 0 10px;
+  font-size: 28px;
+}
+
+.crash-card p {
+  margin: 0 0 18px;
+  color: var(--text-dim);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.crash-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.crash-details {
+  margin-top: 18px;
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+
+.crash-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.crash-details pre {
+  max-height: 220px;
+  overflow: auto;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--muted);
+  color: var(--text-dim);
+  font-size: 11.5px;
+  -webkit-user-select: text;
+  user-select: text;
+  white-space: pre-wrap;
+}
+
+/* ------------------------------ storage panel --------------------------- */
+
+.storage-usage {
+  margin-bottom: 6px;
+}
+
+.usage-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--muted-strong);
+  overflow: hidden;
+}
+
+.usage-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.usage-fill.ok {
+  background: var(--ok);
+}
+
+.usage-fill.warn {
+  background: var(--warn);
+}
+
+.usage-fill.high {
+  background: var(--danger);
+}
+
+.usage-text {
+  margin: 8px 0 12px;
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+
+.info-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-row > span:first-child {
+  color: var(--text-dim);
+}
+
+.info-row > span:last-child {
+  text-align: right;
+}
+
+.storage-heading {
+  margin: 18px 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-dim);
+}
+
+.storage-loading {
+  color: var(--text-dim);
+}
+
+.heaviest-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.heaviest-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  padding: 10px 12px;
+}
+
+.heaviest-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.heaviest-details {
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+
+.heaviest-item .pill-btn,
+.storage-usage .pill-btn {
+  margin-top: 6px;
+}
+
+/* ------------------------------ finishing ------------------------------- */
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

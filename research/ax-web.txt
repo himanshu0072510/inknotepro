@@ -1,0 +1,348 @@
+RootWebArea: Goodnotes for Web | Free to Download
+generic: 
+heading: FAQs
+heading: Can I sync my Android and Windows notes to Web?
+image: 
+heading: Can I sync Goodnotes documents from my iPad to the Web app?
+heading: Are Goodnotes for Android, Windows, and Web and Goodnotes 6 on iPad the same app?
+heading: What happens to my Goodnotes access on my Samsung device if I don't renew my membership?
+heading: Can I change my plan when I renew?
+heading: Can I keep using Goodnotes after my membership expires?
+link: More questions? Please visit our Help Center
+link: 
+heading: Product
+link: PDF Annotation
+link: AI Productivity
+link: Collaboration
+link: Meeting notes
+link: Audio Recordings
+link: Quicknotes
+link: Notetaking
+link: Whiteboard
+link: Text Documents
+heading: Industries
+link: AEC
+link: Legal
+link: Professional Services
+link: Government/NGO
+link: Marketing & Events
+link: Students
+link: Education
+heading: Resources
+link: Help Center
+link: Case Studies
+link: Marketplace
+link: Learning Center
+link: Research
+link: Partnerships
+link: Legal & Compliance
+link: Join the Discord
+link: Discord Guideline
+link: Trust Center
+link: US Cafe Takeover
+link: For AI Assistants
+heading: Getting Started
+link: Pricing
+link: Sign in
+link: Start free
+link: Contact sales
+heading: Downloads
+link: Goodnotes for iOS/iPadOS
+link: Goodnotes for Mac
+link: Goodnotes for Windows
+link: Goodnotes for Android
+link: Goodnotes for Web
+link: Goodnotes Stickers
+link: Goodnotes for Android/ Windows/iOS
+paragraph: 
+image: Hand-drawn interior sketch of a living room with golden curtains and furniture labeled 'Alice's Living Room'.
+heading: Feature highlights
+list: 
+StaticText: FAQs
+StaticText: Can I sync my Android and Windows notes to Web?
+StaticText: Can I sync Goodnotes documents from my iPad to the Web app?
+StaticText: Are Goodnotes for Android, Windows, and Web and Goodnotes 6 on iPad the same app?
+StaticText: What happens to my Goodnotes access on my Samsung device if I don't renew my membership?
+StaticText: Can I change my plan when I renew?
+StaticText: Can I keep using Goodnotes after my membership expires?
+link: Goodnotes
+link: About
+link: Careers
+link: Press
+link: Contact us
+link: The GoodBlog
+link: Cookie Preference
+StaticText: Product
+StaticText: PDF Annotation
+StaticText: AI Productivity
+StaticText: Collaboration
+StaticText: Meeting notes
+StaticText: Audio Recordings
+StaticText: Quicknotes
+StaticText: Notetaking
+StaticText: Whiteboard
+StaticText: Text Documents
+heading: Use Cases
+link: Project planning
+link: Knowledge sharing
+link: Brainstorming sessions
+StaticText: Industries
+StaticText: AEC
+StaticText: Legal
+StaticText: Professional Services
+StaticText: Government/NGO
+StaticText: Marketing & Events
+StaticText: Students
+StaticText: Education
+StaticText: Resources
+StaticText: Help Center
+StaticText: Case Studies
+StaticText: Marketplace
+StaticText: Learning Center
+StaticText: Research
+StaticText: Partnerships
+StaticText: Legal & Compliance
+StaticText: Join the Discord
+StaticText: Discord Guideline
+StaticText: Trust Center
+StaticText: US Cafe Takeover
+StaticText: For AI Assistants
+StaticText: Getting Started
+StaticText: Pricing
+StaticText: Sign in
+StaticText: Start free
+StaticText: Contact sales
+StaticText: Downloads
+StaticText: Goodnotes for iOS/iPadOS
+StaticText: Goodnotes for Mac
+StaticText: Goodnotes for Windows
+StaticText: Goodnotes for Android
+StaticText: Goodnotes for Web
+StaticText: Goodnotes Stickers
+StaticText: Goodnotes for Android/ Windows/iOS
+StaticText: © 2026 Goodnotes. All rights reserved.
+heading: Try Goodnotes for Web
+link: Try Goodnotes for Web
+heading: 💡 Exclusive deal for Chromebooks
+image: The UI of Goodnotes for browser with the note of dandelions
+heading: Introducing your new favorite note-taking app for Web
+image: Illustration of a cat with labeled body parts, cat size chart, age stages, cat expressions, and comments.
+heading: Experience the freedom of handwriting
+heading: Write equations, mind maps, and diagrams on a blank canvas. Edit your ink after you’ve noted it down.
+heading: 50+ notes templates to inspire every use case
+heading: From blank paper to graph paper, dotted paper, Cornell notes, and more. Just start writing.
+heading: Easily collaborate on any device
+heading: Share a link to your notes to invite others to view, edit, and comment.
+image: Digital notes on DNA structure, chromosome info, sex chromosomes, and identical twins with colorful illustrations.
+heading: Try it out and tell us what you think.
+StaticText: Feature highlights
+listitem: 
+StaticText: Read more about the new features 
+link: here
+StaticText: . Want something else? 
+link: Click here to submit your feature requests.
+heading: Try Goodnotes for free today
+InlineTextBox: FAQs
+InlineTextBox: Can I sync my Android and Windows notes to Web?
+InlineTextBox: Can I sync Goodnotes documents from my iPad to the Web 
+InlineTextBox: app?
+InlineTextBox: Are Goodnotes for Android, Windows, and Web and 
+InlineTextBox: Goodnotes 6 on iPad the same app?
+InlineTextBox: What happens to my Goodnotes access on my Samsung 
+InlineTextBox: device if I don't renew my membership?
+InlineTextBox: Can I change my plan when I renew?
+InlineTextBox: Can I keep using Goodnotes after my membership expires?
+StaticText: More questions? Please visit our Help Center
+image: Goodnotes
+StaticText: About
+StaticText: Careers
+StaticText: Press
+StaticText: Contact us
+StaticText: The GoodBlog
+StaticText: Cookie Preference
+InlineTextBox: Product
+InlineTextBox: PDF Annotation
+InlineTextBox: AI Productivity
+InlineTextBox: Collaboration
+InlineTextBox: Meeting notes
+InlineTextBox: Audio Recordings
+InlineTextBox: Quicknotes
+InlineTextBox: Notetaking
+InlineTextBox: Whiteboard
+InlineTextBox: Text Documents
+StaticText: Use Cases
+StaticText: Project planning
+StaticText: Knowledge sharing
+StaticText: Brainstorming sessions
+InlineTextBox: Industries
+InlineTextBox: AEC
+InlineTextBox: Legal
+InlineTextBox: Professional Services
+InlineTextBox: Government/NGO
+InlineTextBox: Marketing & Events
+InlineTextBox: Students
+InlineTextBox: Education
+InlineTextBox: Resources
+InlineTextBox: Help Center
+InlineTextBox: Case Studies
+InlineTextBox: Marketplace
+InlineTextBox: Learning Center
+InlineTextBox: Research
+InlineTextBox: Partnerships
+InlineTextBox: Legal & Compliance
+InlineTextBox: Join the Discord
+InlineTextBox: Discord Guideline
+InlineTextBox: Trust Center
+InlineTextBox: US Cafe Takeover
+InlineTextBox: For AI Assistants
+InlineTextBox: Getting Started
+InlineTextBox: Pricing
+InlineTextBox: Sign in
+InlineTextBox: Start free
+InlineTextBox: Contact sales
+InlineTextBox: Downloads
+InlineTextBox: Goodnotes for iOS/iPadOS
+InlineTextBox: Goodnotes for Mac
+InlineTextBox: Goodnotes for Windows
+InlineTextBox: Goodnotes for Android
+InlineTextBox: Goodnotes for Web
+InlineTextBox: Goodnotes Stickers
+InlineTextBox: Goodnotes for Android/ 
+InlineTextBox: Windows/iOS
+InlineTextBox: © 2026 Goodnotes. All rights reserved.
+StaticText: Try Goodnotes for Web
+StaticText: 💡 
+strong: 
+StaticText: Get 3 months of Goodnotes and digital stationery on us on eligible Chromebook devices*.
+StaticText: * Terms apply.
+StaticText: Introducing your new favorite note-taking app for Web
+StaticText: Experience the freedom of
+StaticText: handwriting
+StaticText: Write equations, mind maps, and diagrams on a blank canvas. Edit your ink after you’ve noted it down.
+StaticText: 50+ notes templates to inspire every use case
+StaticText: From blank paper to graph paper, dotted paper, Cornell notes, and more. Just start writing.
+StaticText: Easily collaborate on any device
+StaticText: Share a link to your notes to invite others to view, edit, and comment.
+StaticText: Try it out and tell us what you think.
+InlineTextBox: Feature highlights
+InlineTextBox: Read more about the new features 
+StaticText: here
+InlineTextBox: . Want something else? 
+StaticText: Click here to submit your feature requests.
+StaticText: Try Goodnotes for free today
+InlineTextBox: More questions? Please visit our Help Center
+InlineTextBox: About
+InlineTextBox: Careers
+InlineTextBox: Press
+InlineTextBox: Contact us
+InlineTextBox: The GoodBlog
+InlineTextBox: Cookie Preference
+InlineTextBox: Use Cases
+InlineTextBox: Project planning
+InlineTextBox: Knowledge sharing
+InlineTextBox: Brainstorming sessions
+combobox: Language Switcher: English
+button: Main Menu
+InlineTextBox: Try 
+InlineTextBox: Goodnotes 
+InlineTextBox: for Web
+InlineTextBox: 💡 
+StaticText: Exclusive deal for Chromebooks
+InlineTextBox: Get 3 months of Goodnotes and digital 
+InlineTextBox: stationery on us on eligible Chromebook 
+InlineTextBox: devices*.
+InlineTextBox: * Terms apply.
+InlineTextBox: Introducing your new 
+InlineTextBox: favorite note-taking app for 
+InlineTextBox: Web
+InlineTextBox: Experience the 
+InlineTextBox: freedom of
+StaticText:  
+InlineTextBox: handwriting
+InlineTextBox: Write equations, mind maps, 
+InlineTextBox: and diagrams on a blank 
+InlineTextBox: canvas. Edit your ink after 
+InlineTextBox: you’ve noted it down.
+InlineTextBox: 50+ notes templates 
+InlineTextBox: to inspire every use 
+InlineTextBox: case
+InlineTextBox: From blank paper to graph 
+InlineTextBox: paper, dotted paper, Cornell 
+InlineTextBox: notes, and more. Just start 
+InlineTextBox: writing.
+InlineTextBox: Easily collaborate on 
+InlineTextBox: any device
+InlineTextBox: Share a link to your notes to 
+InlineTextBox: invite others to view, edit, 
+InlineTextBox: and comment.
+InlineTextBox: Try it out and tell us what you think.
+heading: Notebooks, Whiteboards, Text Documents
+heading: Templates
+heading: Handwriting Search
+heading: Handwriting to Text
+heading: Real-Time Collaboration
+heading: iCloud Sync
+heading: Goodnotes AI
+heading: Audio Recording
+heading: Generate Meeting Notes
+heading: Live Transcription
+InlineTextBox: here
+InlineTextBox: Click here to submit your feature 
+InlineTextBox: requests.
+InlineTextBox: Try Goodnotes for free today
+generic: Language selected: English
+listbox: Language list
+InlineTextBox: Try Goodnotes for Web
+InlineTextBox: Exclusive deal for Chromebooks
+InlineTextBox:  
+StaticText: Notebooks, Whiteboards, Text Documents
+StaticText: Templates
+StaticText: Handwriting Search
+StaticText: Handwriting to Text
+StaticText: Real-Time Collaboration
+StaticText: iCloud Sync
+StaticText: Goodnotes AI
+StaticText: Audio Recording
+StaticText: Generate Meeting Notes
+StaticText: Live Transcription
+link: English
+option: 日本語
+option: Deutsch
+option: ภาษาไทย
+option: Français
+option: 한국어
+option: Español
+option: Português
+InlineTextBox: Notebooks, Whiteboards, 
+InlineTextBox: Templates
+InlineTextBox: Handwriting Search
+InlineTextBox: Handwriting to Text
+InlineTextBox: Real-Time Collaboration
+InlineTextBox: iCloud Sync
+InlineTextBox: Goodnotes AI
+InlineTextBox: Audio Recording
+InlineTextBox: Generate Meeting Notes
+InlineTextBox: Live Transcription
+StaticText: English
+link: 日本語
+link: Deutsch
+link: ภาษาไทย
+link: Français
+link: 한국어
+link: Español
+link: Português
+InlineTextBox: English
+StaticText: 日本語
+StaticText: Deutsch
+StaticText: ภาษาไทย
+StaticText: Français
+StaticText: 한국어
+StaticText: Español
+StaticText: Português
+InlineTextBox: 日本語
+InlineTextBox: Deutsch
+InlineTextBox: ภาษาไทย
+InlineTextBox: Français
+InlineTextBox: 한국어
+InlineTextBox: Español
+InlineTextBox: Português

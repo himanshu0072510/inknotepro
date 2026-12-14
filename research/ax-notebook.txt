@@ -1,0 +1,444 @@
+RootWebArea: Goodnotes Notebook: AI-Powered Note Taking App | Goodnotes
+generic: 
+heading: Work smarter
+paragraph: 
+link: Start Free
+heading: Boost productivity with AI-powered note taking
+heading: Level up your notes
+StaticText: Work smarter
+StaticText: Online or offline, keep your work on track.
+heading: Built for any industry
+heading: Core Features
+heading: A notebook experience our users love
+heading: Try Goodnotes Today
+heading: FAQs
+heading: Can I import documents into my notes?
+image: 
+heading: Can I share my notes with others?
+heading: How do I annotate my notes?
+heading: Can I use templates with Goodnotes?
+heading: What features does Goodnotes AI support?
+link: 
+heading: Product
+link: PDF Annotation
+link: AI Productivity
+link: Collaboration
+link: Meeting notes
+link: Audio Recordings
+link: Quicknotes
+link: Notetaking
+link: Whiteboard
+link: Text Documents
+heading: Industries
+link: AEC
+link: Legal
+link: Professional Services
+link: Government/NGO
+link: Marketing & Events
+link: Students
+link: Education
+heading: Resources
+link: Help Center
+link: Case Studies
+link: Marketplace
+link: Learning Center
+link: Research
+link: Partnerships
+link: Legal & Compliance
+link: Join the Discord
+link: Discord Guideline
+link: Trust Center
+link: US Cafe Takeover
+link: For AI Assistants
+heading: Getting Started
+link: Pricing
+link: Sign in
+link: Start free
+link: Contact sales
+heading: Downloads
+link: Goodnotes for iOS/iPadOS
+link: Goodnotes for Mac
+link: Goodnotes for Windows
+link: Goodnotes for Android
+link: Goodnotes for Web
+link: Goodnotes Stickers
+link: Goodnotes for Android/ Windows/iOS
+StaticText: Boost productivity with AI-powered note taking
+StaticText: Capture ideas and organize your notes in one place so decisions, action items, and insights never get lost. Annotate documents, search handwriting, and use AI to find answers in seconds.
+image: Stylized logo combining letters M and A in black with a serif font.
+image: Black and white line drawing of a person holding a heart with hands above and below it.
+image: GoodNotes logo featuring stylized letters ZDK and the word LINER beside a silver geometric design.
+image: White code symbol next to the word WAKESTART on black background.
+image: Capital Institute for Hearing & Balance logo with an ear graphic and sound waves.
+image: Text reading 'PILOT' in bold black letters on white background.
+image: One Workplace logo with stylized text and circular design elements.
+image: HABAU GROUP company name in bold black uppercase letters.
+image: GoodNotes logo with black background and stacked text reading GoodNotes Open House Architect.
+image: IKK Classic logo with stylized circle design and lowercase letters.
+image: Stylized black marlin fish logo above the word Miami in black script font.
+image: Hakuten
+image: Nippon Steel logo with stylized geometric icon and Japanese text below.
+StaticText: Level up your notes
+InlineTextBox: Work smarter
+InlineTextBox: Online or offline, keep your work on track.
+StaticText: Start Free
+StaticText: Built for any industry
+StaticText: In the office or on a worksite, Notebooks make digital note taking easy for professionals, teams, and organizations.
+link: Architectural floor plan with handwritten notes: Re-measure onsite and sticky notes with task reminders.
+heading: Architecture, Engineering, and Construction
+link: Learn more →
+link: Handwritten project kickoff and discovery notes with roles, timelines, and tasks in a 4-week plan.
+heading: Professional Services
+link: Diagram showing project compliance structure connecting legal, operating subsidiaries, and holding entity.
+heading: Legal
+link: Annual strategic planning SWOT chart with strengths, weaknesses, opportunities, and threats in color-coded text boxes.
+heading: Government and NGOs
+StaticText: Core Features
+StaticText: A notebook experience our users love
+StaticText: Try Goodnotes Today
+StaticText: Capture ideas, annotate documents, and find answers fast
+heading: Explore more ways to work in Goodnotes  
+StaticText: FAQs
+StaticText: Can I import documents into my notes?
+StaticText: Can I share my notes with others?
+StaticText: How do I annotate my notes?
+StaticText: Can I use templates with Goodnotes?
+StaticText: What features does Goodnotes AI support?
+link: Goodnotes
+link: About
+link: Careers
+link: Press
+link: Contact us
+link: The GoodBlog
+link: Cookie Preference
+StaticText: Product
+StaticText: PDF Annotation
+StaticText: AI Productivity
+StaticText: Collaboration
+StaticText: Meeting notes
+StaticText: Audio Recordings
+StaticText: Quicknotes
+StaticText: Notetaking
+StaticText: Whiteboard
+StaticText: Text Documents
+heading: Use Cases
+link: Project planning
+link: Knowledge sharing
+link: Brainstorming sessions
+StaticText: Industries
+StaticText: AEC
+StaticText: Legal
+StaticText: Professional Services
+StaticText: Government/NGO
+StaticText: Marketing & Events
+StaticText: Students
+StaticText: Education
+StaticText: Resources
+StaticText: Help Center
+StaticText: Case Studies
+StaticText: Marketplace
+StaticText: Learning Center
+StaticText: Research
+StaticText: Partnerships
+StaticText: Legal & Compliance
+StaticText: Join the Discord
+StaticText: Discord Guideline
+StaticText: Trust Center
+StaticText: US Cafe Takeover
+StaticText: For AI Assistants
+StaticText: Getting Started
+StaticText: Pricing
+StaticText: Sign in
+StaticText: Start free
+StaticText: Contact sales
+StaticText: Downloads
+StaticText: Goodnotes for iOS/iPadOS
+StaticText: Goodnotes for Mac
+StaticText: Goodnotes for Windows
+StaticText: Goodnotes for Android
+StaticText: Goodnotes for Web
+StaticText: Goodnotes Stickers
+StaticText: Goodnotes for Android/ Windows/iOS
+StaticText: © 2026 Goodnotes. All rights reserved.
+InlineTextBox: Boost productivity with AI-
+InlineTextBox: powered note taking
+InlineTextBox: Capture ideas and organize your notes in one place so 
+InlineTextBox: decisions, action items, and insights never get lost. Annotate 
+InlineTextBox: documents, search handwriting, and use AI to find answers in 
+InlineTextBox: seconds.
+InlineTextBox: Level up your notes
+tablist: 
+InlineTextBox: Start Free
+InlineTextBox: Built for any industry
+InlineTextBox: In the office or on a worksite, Notebooks make digital note taking easy for 
+InlineTextBox: professionals, teams, and organizations.
+image: Architectural floor plan with handwritten notes: Re-measure onsite and sticky notes with task reminders.
+StaticText: Architecture, Engineering, and Construction
+StaticText: Capture site notes, sketches,  and markups and stay connected from blueprints to build.
+StaticText: Learn more →
+image: Handwritten project kickoff and discovery notes with roles, timelines, and tasks in a 4-week plan.
+StaticText: Turn handwritten notes into searchable, structured records so context, decisions, and next steps are never lost.
+image: Diagram showing project compliance structure connecting legal, operating subsidiaries, and holding entity.
+StaticText: Annotate case documents, red-line by hand, and quickly search past notes and PDFs.
+image: Annual strategic planning SWOT chart with strengths, weaknesses, opportunities, and threats in color-coded text boxes.
+StaticText: Government and NGOs
+StaticText: Document planning meetings, annotate policy drafts, and keep shared notes accessible across teams and departments.
+InlineTextBox: Core Features
+InlineTextBox: A notebook experience our users love
+StaticText:  “Goodnotes is the perfect solution for us. It’s become the main tool for communication between our employees on-site and those at our offices. It has created a perfect bridge for us between analog and digital processes.”
+StaticText: Fabian Langer
+StaticText: Carpenter and timber construction engineer, Z.D.K. Langer
+StaticText: “I prep for surgeries by highlighting PDFs in Goodnotes on one side of my screen while typing up key points in Google Docs on the other. If I need to check something mid-procedure, I pull my notes up on my phone in read-only mode. Having everything synced across devices gives me a level of flexibility I didn't have before."
+StaticText: Frederick
+StaticText: Doctor, Singapore
+StaticText: “Goodnotes has the best writing experience using Apple Pencil so far. You don’t have to lug your notebook around anymore; an iPad is more than enough. I also like that you can add PDFs and files to a section and keep them separate rather than embedded in notes, which makes it much easier to organize and review annotated documents.”
+StaticText: Alibek C.
+StaticText: CFO
+InlineTextBox: Try Goodnotes Today
+InlineTextBox: Capture ideas, annotate documents, and find answers fast
+StaticText: Explore more ways to work in Goodnotes  
+link: Digital interior design board with mid-century chairs, color palette, sketches, and living room photos.
+InlineTextBox: FAQs
+InlineTextBox: Can I import documents into my notes?
+InlineTextBox: Can I share my notes with others?
+InlineTextBox: How do I annotate my notes?
+InlineTextBox: Can I use templates with Goodnotes?
+InlineTextBox: What features does Goodnotes AI support?
+image: Goodnotes
+StaticText: About
+StaticText: Careers
+StaticText: Press
+StaticText: Contact us
+StaticText: The GoodBlog
+StaticText: Cookie Preference
+InlineTextBox: Product
+InlineTextBox: PDF Annotation
+InlineTextBox: AI Productivity
+InlineTextBox: Collaboration
+InlineTextBox: Meeting notes
+InlineTextBox: Audio Recordings
+InlineTextBox: Quicknotes
+InlineTextBox: Notetaking
+InlineTextBox: Whiteboard
+InlineTextBox: Text Documents
+StaticText: Use Cases
+StaticText: Project planning
+StaticText: Knowledge sharing
+StaticText: Brainstorming sessions
+InlineTextBox: Industries
+InlineTextBox: AEC
+InlineTextBox: Legal
+InlineTextBox: Professional Services
+InlineTextBox: Government/NGO
+InlineTextBox: Marketing & Events
+InlineTextBox: Students
+InlineTextBox: Education
+InlineTextBox: Resources
+InlineTextBox: Help Center
+InlineTextBox: Case Studies
+InlineTextBox: Marketplace
+InlineTextBox: Learning Center
+InlineTextBox: Research
+InlineTextBox: Partnerships
+InlineTextBox: Legal & Compliance
+InlineTextBox: Join the Discord
+InlineTextBox: Discord Guideline
+InlineTextBox: Trust Center
+InlineTextBox: US Cafe Takeover
+InlineTextBox: For AI Assistants
+InlineTextBox: Getting Started
+InlineTextBox: Pricing
+InlineTextBox: Sign in
+InlineTextBox: Start free
+InlineTextBox: Contact sales
+InlineTextBox: Downloads
+InlineTextBox: Goodnotes for iOS/iPadOS
+InlineTextBox: Goodnotes for Mac
+InlineTextBox: Goodnotes for Windows
+InlineTextBox: Goodnotes for Android
+InlineTextBox: Goodnotes for Web
+InlineTextBox: Goodnotes Stickers
+InlineTextBox: Goodnotes for Android/ 
+InlineTextBox: Windows/iOS
+InlineTextBox: © 2026 Goodnotes. All rights reserved.
+tab: Never lose your notes again No more paper documents. Leverage the convenience of digital note taking whether you're in the office, on-site or working remotely, to help you capture notes, sketch ideas, and mark up documents in the moment. Learn more →
+tab: AI powered smart search Search handwriting, PDFs, images, slides, and other file types across projects and synced devices to find answers to your questions in seconds. Learn more →
+tab: Collaborate in real time Enable real-time collaboration with comments, and co-editing capabilities across shared notebooks. Whether you’re handwriting equations, creating process maps, or drawing diagrams, Notebooks help you stay aligned. Learn more →
+tabpanel: Never lose your notes again No more paper documents. Leverage the convenience of digital note taking whether you're in the office, on-site or working remotely, to help you capture notes, sketch ideas, and mark up documents in the moment. Learn more →
+InlineTextBox: Architecture, Engineering, 
+InlineTextBox: and Construction
+InlineTextBox: Capture site notes, sketches,  and 
+InlineTextBox: markups and stay connected from 
+InlineTextBox: blueprints to build.
+InlineTextBox: Learn more →
+InlineTextBox: Turn handwritten notes into 
+InlineTextBox: searchable, structured records so 
+InlineTextBox: context, decisions, and next steps 
+InlineTextBox: are never lost.
+InlineTextBox: Annotate case documents, red-line 
+InlineTextBox: by hand, and quickly search past 
+InlineTextBox: notes and PDFs.
+InlineTextBox: Government and NGOs
+InlineTextBox: Document planning meetings, 
+InlineTextBox: annotate policy drafts, and keep 
+InlineTextBox: shared notes accessible across 
+InlineTextBox: teams and departments.
+heading: Document annotation
+image: Photo editing notes on a black and white profile portrait of a woman with red handwritten annotations.
+image: Illustration of a red rocking chair on a yellow rug with handwritten notes about furniture layout.
+heading: Handwriting spellcheck
+heading: AI Summarization & note structuring
+image: Project notes, Q3 2026 health check charts, 2026 vision plan, and suggested questions on product metrics.
+InlineTextBox:  “Goodnotes is the perfect 
+InlineTextBox: solution for us. It’s become the 
+InlineTextBox: main tool for communication 
+InlineTextBox: between our employees on-site 
+InlineTextBox: and those at our offices. It has 
+InlineTextBox: created a perfect bridge for us 
+InlineTextBox: between analog and digital 
+InlineTextBox: processes.”
+InlineTextBox: Fabian Langer
+InlineTextBox: Carpenter and timber construction 
+InlineTextBox: engineer, Z.D.K. Langer
+InlineTextBox: “I prep for surgeries by 
+InlineTextBox: highlighting PDFs in Goodnotes 
+InlineTextBox: on one side of my screen while 
+InlineTextBox: typing up key points in Google 
+InlineTextBox: Docs on the other. If I need to 
+InlineTextBox: check something mid-
+InlineTextBox: procedure, I pull my notes up on 
+InlineTextBox: my phone in read-only mode. 
+InlineTextBox: Having everything synced across 
+InlineTextBox: devices gives me a level of 
+InlineTextBox: flexibility I didn't have before."
+InlineTextBox: Frederick
+InlineTextBox: Doctor, Singapore
+InlineTextBox: “Goodnotes has the best writing 
+InlineTextBox: experience using Apple Pencil so 
+InlineTextBox: far. You don’t have to lug your 
+InlineTextBox: notebook around anymore; an 
+InlineTextBox: iPad is more than enough. I also 
+InlineTextBox: like that you can add PDFs and 
+InlineTextBox: files to a section and keep them 
+InlineTextBox: separate rather than embedded 
+InlineTextBox: in notes, which makes it much 
+InlineTextBox: easier to organize and review 
+InlineTextBox: annotated documents.”
+InlineTextBox: Alibek C.
+InlineTextBox: CFO
+InlineTextBox: Explore more ways to work in Goodnotes  
+StaticText: Text documents
+StaticText: Frictionless typing, flexible documents– ideal for reports, essays, proposals, and formal documents. 
+image: Digital interior design board with mid-century chairs, color palette, sketches, and living room photos.
+StaticText: Infinite space for big ideas–create mind maps, flowcharts, and visual brainstorms to explore ideas.
+InlineTextBox: About
+InlineTextBox: Careers
+InlineTextBox: Press
+InlineTextBox: Contact us
+InlineTextBox: The GoodBlog
+InlineTextBox: Cookie Preference
+InlineTextBox: Use Cases
+InlineTextBox: Project planning
+InlineTextBox: Knowledge sharing
+InlineTextBox: Brainstorming sessions
+combobox: Language Switcher: English
+button: Main Menu
+heading: Never lose your notes again
+heading: AI powered smart search
+heading: Collaborate in real time
+image: 3D building sketch showing pedestrian flow, sunlight direction, and a yellow sticky note with a to-do list.
+StaticText: Document
+LineBreak: 
+
+StaticText: annotation
+StaticText: Share, review, and mark up PDFs, images, PowerPoints and other file types in real time
+StaticText: Handwriting spellcheck
+StaticText: Take typo-free notes in your own handwriting with built-in spellcheck. 
+StaticText: AI Summarization & note structuring
+StaticText: AI tools summarize and structure key insights, providing in-the-moment answers to questions, while keeping your data private.
+InlineTextBox: Text documents
+InlineTextBox: Frictionless typing, flexible 
+InlineTextBox: documents– ideal for reports, essays, 
+InlineTextBox: proposals, and formal documents. 
+InlineTextBox: Infinite space for big ideas–create 
+InlineTextBox: mind maps, flowcharts, and visual 
+InlineTextBox: brainstorms to explore ideas.
+generic: Language selected: English
+listbox: Language list
+StaticText: Never lose your notes again
+StaticText: No more paper documents. Leverage the convenience of digital note taking whether you're in the office, on-site or working remotely, to help you capture notes, sketch ideas, and mark up documents in the moment.
+StaticText: AI powered smart search
+StaticText: Search handwriting, PDFs, images, slides, and other file types across projects and synced devices to find answers to your questions in seconds.
+strong: 
+StaticText: Enable real-time collaboration with comments, and co-editing capabilities across shared notebooks. Whether you’re handwriting equations, creating process maps, or drawing diagrams, Notebooks help you stay aligned.
+InlineTextBox: Document
+InlineTextBox: 
+
+InlineTextBox: annotation
+InlineTextBox: Share, review, and mark up 
+InlineTextBox: PDFs, images, PowerPoints 
+InlineTextBox: and other file types in real 
+InlineTextBox: time
+InlineTextBox: Handwriting 
+InlineTextBox: spellcheck
+InlineTextBox: Take typo-free notes in your 
+InlineTextBox: own handwriting with built-in 
+InlineTextBox: spellcheck. 
+InlineTextBox: AI Summarization & 
+InlineTextBox: note structuring
+InlineTextBox: AI tools summarize and 
+InlineTextBox: structure key insights, 
+InlineTextBox: providing in-the-moment 
+InlineTextBox: answers to questions, while 
+InlineTextBox: keeping your data private.
+link: English
+option: 日本語
+option: Deutsch
+option: Français
+option: 한국어
+option: Español
+option: Português
+InlineTextBox: Never lose your notes again
+InlineTextBox: No more paper documents. 
+InlineTextBox: Leverage the convenience of digital 
+InlineTextBox: note taking whether you're in the 
+InlineTextBox: office, on-site or working remotely, 
+InlineTextBox: to help you capture notes, sketch 
+InlineTextBox: ideas, and mark up documents in 
+InlineTextBox: the moment.
+InlineTextBox: AI powered smart search
+InlineTextBox: Search handwriting, PDFs, 
+InlineTextBox: images, slides, and other file 
+InlineTextBox: types across projects and 
+InlineTextBox: synced devices to find answers 
+InlineTextBox: to your questions in seconds.
+StaticText: Collaborate in real time
+InlineTextBox: Enable real-time collaboration 
+InlineTextBox: with comments, and co-editing 
+InlineTextBox: capabilities across shared 
+InlineTextBox: notebooks. Whether you’re 
+InlineTextBox: handwriting equations, creating 
+InlineTextBox: process maps, or drawing 
+InlineTextBox: diagrams, Notebooks help you 
+InlineTextBox: stay aligned.
+StaticText: English
+link: 日本語
+link: Deutsch
+link: Français
+link: 한국어
+link: Español
+link: Português
+InlineTextBox: Collaborate in real time
+InlineTextBox: English
+StaticText: 日本語
+StaticText: Deutsch
+StaticText: Français
+StaticText: 한국어
+StaticText: Español
+StaticText: Português
+InlineTextBox: 日本語
+InlineTextBox: Deutsch
+InlineTextBox: Français
+InlineTextBox: 한국어
+InlineTextBox: Español
+InlineTextBox: Português

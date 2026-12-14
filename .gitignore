@@ -1,0 +1,10 @@
+node_modules
+dist
+*.local
+.DS_Store
+.aider*
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
