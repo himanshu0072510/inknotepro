@@ -141,26 +141,26 @@ export class CurvedBuilder {
     }
 
     if (this.state.phase === 'during') {
-      // Add to pending buffer
-      this.state.pending.push(element)
-
       // Decimate: only process if the new point is far enough from the last emitted point
       const lastEmitted = this.segments[this.segments.length - 1]?.end ?? this.startElement
       if (lastEmitted && this.distance(lastEmitted, element) < this.minDistance) {
-        // Too close, just buffer it but don't emit
-        // Keep only the last 3 elements in pending
-        if (this.state.pending.length > 3) {
-          this.state.pending.shift()
-        }
+        // Too close, skip this point entirely
         return { handled: true, propagate: 'stop', progress: { type: 'inProgress' } }
       }
 
+      // Add to pending buffer (only points that pass decimation)
+      this.state.pending.push(element)
+
       // We have 4 points for Catmull-Rom: pending[0], pending[1], pending[2], element
-      if (this.state.pending.length >= 3) {
+      // But element is already the last in pending, so we need pending.length >= 4
+      // Actually, pending has the last 3 points, and element is the new 4th
+      // Wait - element was just pushed, so pending now has the new point at the end
+      // We need pending[0], pending[1], pending[2], pending[3] for 4 points
+      if (this.state.pending.length >= 4) {
         const p0 = this.state.pending[0]
         const p1 = this.state.pending[1]
         const p2 = this.state.pending[2]
-        const p3 = element
+        const p3 = this.state.pending[3]
 
         const bezier = catmullRomToCubicBezier(p0, p1, p2, p3)
 
@@ -171,7 +171,7 @@ export class CurvedBuilder {
           end: { ...bezier.end, pressure: p2.pressure, timestamp: p2.timestamp },
         })
 
-        // Shift the window: keep p1, p2, p3 as new pending
+        // Shift the window: keep p1, p2, p3 as new pending (last 3 points)
         this.state.pending = [p1, p2, p3]
       }
 
@@ -190,12 +190,15 @@ export class CurvedBuilder {
     }
 
     if (this.state.phase === 'during') {
-      // Add the final point to pending
-      this.state.pending.push(element)
+      // Add the final point to pending (with decimation check)
+      const lastEmitted = this.segments[this.segments.length - 1]?.end ?? this.startElement
+      if (lastEmitted && this.distance(lastEmitted, element) >= this.minDistance) {
+        this.state.pending.push(element)
+      }
 
-      // Flush remaining buffered points as line segments
-      // pending now has: [p0, p1, p2, p3] where p3 is the final point
-      // The last emitted segment ended at p2, so we need to connect to p3
+      // Flush remaining buffered points
+      // pending has the last 3 points. The last emitted segment ended at pending[1] (p2 of last bezier)
+      // We need to connect to the final point
       if (this.state.pending.length >= 2) {
         const last = this.state.pending[this.state.pending.length - 1]
         const lastSegment = this.segments[this.segments.length - 1]

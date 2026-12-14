@@ -110,13 +110,51 @@ export function penPathFromPoints(points: Point[], basePressure = 0.5): PenPath 
 
 /**
  * Convert a PenPath back to Points (for rendering with existing pipeline).
+ * Properly samples cubic bezier segments to preserve curve smoothness.
  */
 export function pointsFromPenPath(path: PenPath): Point[] {
   const points: Point[] = [
     { x: path.start.x, y: path.start.y, w: path.start.pressure },
   ];
+
   for (const seg of path.segments) {
-    points.push({ x: seg.end.x, y: seg.end.y, w: seg.end.pressure });
+    if (seg.type === 'line') {
+      points.push({ x: seg.end.x, y: seg.end.y, w: seg.end.pressure });
+    } else if (seg.type === 'cubic') {
+      // Sample the cubic bezier at ~0.5mm intervals for smooth rendering
+      const start = points[points.length - 1]
+      const dx = seg.end.x - start.x
+      const dy = seg.end.y - start.y
+      const len = Math.hypot(dx, dy)
+      const steps = Math.max(1, Math.ceil(len / 0.5))
+
+      for (let i = 1; i <= steps; i++) {
+        const t = i / steps
+        const mt = 1 - t
+        const x = mt * mt * mt * start.x + 3 * mt * mt * t * seg.ctrl1.x + 3 * mt * t * t * seg.ctrl2.x + t * t * t * seg.end.x
+        const y = mt * mt * mt * start.y + 3 * mt * mt * t * seg.ctrl1.y + 3 * mt * t * t * seg.ctrl2.y + t * t * t * seg.end.y
+        // Interpolate pressure along the curve
+        const p = mt * mt * mt * start.w + 3 * mt * mt * t * seg.ctrl1.pressure + 3 * mt * t * t * seg.ctrl2.pressure + t * t * t * seg.end.pressure
+        points.push({ x, y, w: p })
+      }
+    }
+    // Note: quad segments not used in Catmull-Rom, but handle for completeness
+    else if (seg.type === 'quad') {
+      const start = points[points.length - 1]
+      const dx = seg.end.x - start.x
+      const dy = seg.end.y - start.y
+      const len = Math.hypot(dx, dy)
+      const steps = Math.max(1, Math.ceil(len / 0.5))
+
+      for (let i = 1; i <= steps; i++) {
+        const t = i / steps
+        const mt = 1 - t
+        const x = mt * mt * start.x + 2 * mt * t * seg.ctrl.x + t * t * seg.end.x
+        const y = mt * mt * start.y + 2 * mt * t * seg.ctrl.y + t * t * seg.end.y
+        const p = mt * mt * start.w + 2 * mt * t * seg.ctrl.pressure + t * t * seg.end.pressure
+        points.push({ x, y, w: p })
+      }
+    }
   }
   return points;
 }
